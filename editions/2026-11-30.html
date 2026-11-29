@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8262e">
+<meta name="apple-mobile-web-app-title" content="小狮日报">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="edition" content="2026-11-30">
+<script>(function(){var me="2026-11-30",busy=0;function c(){if(document.visibilityState!=="visible"||busy)return;busy=1;fetch("../index.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="edition" content="([^"]+)"/);if(m&&m[1]>me&&location.pathname.indexOf("/editions/")<0)location.reload();}).catch(function(){}).then(function(){busy=0;});}document.addEventListener("visibilitychange",c);addEventListener("pageshow",c);addEventListener("focus",c);})();</script>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>The Little Lion Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: printed sheets (A1, A2, A3…) stacked; multi-column newsprint inside, one column on phones */
+:root{
+  --paper:#eeebe3;
+  --sheet:#f7f5ef;
+  --ink:#1c1b18;
+  --ink-soft:#4d4a42;
+  --rule:#1c1b18;
+  --hair:#c9c4b6;
+  --spot:#a8262e;
+  --found:#e9d98c;
+  --f-mast:"UnifrakturMaguntia","Old English Text MT",serif;
+  --f-head:"Libre Caslon Display","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --f-zh:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#111214; --sheet:#1b1c1f; --ink:#e7e3d8; --ink-soft:#b2ad9f;
+    --rule:#e7e3d8; --hair:#3d3d40; --spot:#e4706f; --found:#5c5222;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#111214; --sheet:#1b1c1f; --ink:#e7e3d8; --ink-soft:#b2ad9f;
+  --rule:#e7e3d8; --hair:#3d3d40; --spot:#e4706f; --found:#5c5222;
+}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;padding-inline:16px;padding-block:28px 60px}
+.sheet{max-width:1120px;margin:0 auto 36px;background:var(--sheet);padding:28px clamp(16px,4vw,44px) 36px;box-shadow:0 1px 0 var(--hair),0 10px 30px -18px rgba(0,0,0,.35);position:relative}
+.folio{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:18px}
+
+/* Masthead */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.ear{border:1px solid var(--rule);padding:8px 10px;font-family:var(--f-mono);font-size:11.5px;line-height:1.45;text-transform:uppercase;letter-spacing:.05em;max-width:200px}
+.ear.r{justify-self:end;text-align:right}
+.ear b{display:block;font-size:13px;color:var(--spot)}
+.title{text-align:center}
+.title h1{font-family:var(--f-mast);font-weight:400;font-size:clamp(44px,8vw,92px);line-height:.95;margin:0;letter-spacing:.01em}
+.title .zh{font-family:var(--f-zh);font-size:15px;letter-spacing:.5em;margin-top:6px;color:var(--ink-soft)}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);margin-top:14px;padding:6px 0;font-family:var(--f-mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+
+h2,h3{font-family:var(--f-head);font-weight:400;text-wrap:balance;margin:0}
+.kicker{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--spot);margin-bottom:6px}
+.byline{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 12px}
+p{margin:0 0 .8em;hyphens:auto}
+.dropcap::first-letter{font-family:var(--f-head);float:left;font-size:4.1em;line-height:.8;padding:6px 8px 0 0;color:var(--spot)}
+.rule-sec{border:0;border-top:1px solid var(--rule);margin:26px 0 18px}
+
+/* Pictures */
+.fig{margin:14px 0 16px;break-inside:avoid}
+.fig img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.2) contrast(1.04) sepia(.08);border:1px solid var(--hair)}
+.fig figcaption{font-size:14px;line-height:1.4;color:var(--ink-soft);margin-top:6px;font-style:italic}
+.fig .credit{display:block;font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+
+/* Front page: briefing */
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-bottom:1px solid var(--rule)}
+.story{padding:4px 22px 20px 0}
+.story + .story{padding:4px 0 20px 22px;border-left:1px solid var(--hair)}
+.story h2{font-size:clamp(26px,3vw,34px);line-height:1.08;margin-bottom:10px}
+.story h2.zh{font-family:var(--f-zh);font-weight:700;font-size:clamp(23px,2.6vw,29px);line-height:1.3}
+.story .src{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.story p.why{font-size:16px;color:var(--ink-soft);margin-top:10px}
+.story .zh-body{font-family:var(--f-zh);font-size:16px;line-height:1.8}
+.readlink{display:inline-block;margin-top:6px;font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--rule);padding:7px 12px;letter-spacing:.04em}
+.readlink:hover{background:var(--ink);color:var(--sheet)}
+.readlink:focus-visible,button:focus-visible,.ws td:focus-visible,summary:focus-visible,.archive a:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+
+/* Feature with sidebar */
+.with-side{display:grid;grid-template-columns:2.2fr 1fr;gap:28px;margin-top:22px}
+.feature h2{font-size:clamp(32px,4.4vw,50px);line-height:1.02}
+.deck{font-family:var(--f-body);font-style:italic;font-size:19px;color:var(--ink-soft);margin:10px 0 6px;max-width:60ch}
+.cols{column-count:2;column-gap:26px;column-rule:1px solid var(--hair)}
+.fact{break-inside:avoid;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:6px 0 14px;font-family:var(--f-head);font-size:22px;line-height:1.2;text-align:center}
+.fact small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.side{border-left:1px solid var(--hair);padding-left:24px;display:flex;flex-direction:column;gap:24px}
+.box-label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:10px}
+.quote blockquote{margin:0;font-family:var(--f-head);font-size:27px;line-height:1.18}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+.quote p{font-size:15px;color:var(--ink-soft);margin-top:10px}
+.joke p{font-size:16px}
+.joke .punch{font-style:italic}
+.index ol{list-style:none;margin:0;padding:0;font-size:15px}
+.index li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--hair);padding:5px 0}
+.index li span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+
+/* Chinese corner */
+.zhbox{font-family:var(--f-zh)}
+.zhbox .idiom{font-size:38px;font-weight:700;letter-spacing:.2em;line-height:1.2}
+.zhbox .py{font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.zhbox p{font-size:16px;line-height:1.85}
+
+/* Recipe */
+.recipe{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+.recipe h2{font-size:clamp(30px,4vw,44px);line-height:1.04}
+.recipe .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:8px 0 14px}
+.recipe h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:4px 0 10px}
+.recipe ul,.recipe ol{margin:0 0 14px;padding-left:1.2em;font-size:16px}
+.recipe li{margin-bottom:6px}
+.tip{border:1px solid var(--rule);padding:10px 14px;font-size:15px}
+.tip b{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--spot)}
+
+/* Fun page */
+.puzzles{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.puzzles h2,.riddles h2{font-size:32px;line-height:1.05;margin-bottom:6px}
+.instr{font-size:15px;color:var(--ink-soft);max-width:46ch}
+.ws-wrap{overflow-x:auto}
+.ws{border-collapse:collapse;font-family:var(--f-mono);font-weight:600;user-select:none;margin-top:8px}
+.ws td{width:32px;height:32px;text-align:center;border:1px solid var(--hair);font-size:16px;cursor:pointer;padding:0}
+.ws td.sel{background:var(--ink);color:var(--sheet)}
+.ws td.hit{background:var(--found)}
+.wordlist{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0;font-family:var(--f-mono);font-size:13.5px;max-width:420px}
+.wordlist li.done{text-decoration:line-through;color:var(--ink-soft)}
+.ws-status{font-family:var(--f-mono);font-size:13px;margin-top:8px;color:var(--spot);min-height:1.4em}
+.riddles ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:12px}
+.riddles li{font-size:16.5px}
+.riddles details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot);letter-spacing:.04em;margin-top:2px}
+.riddles details[open] summary{margin-bottom:2px}
+.week-note{grid-column:1/-1;margin:0 0 8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--spot)}
+.week{margin-top:26px;border-top:3px double var(--rule);padding-top:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.week div{padding:4px 10px;border-left:1px solid var(--hair);font-size:14px}
+.week div:first-child{border-left:0}
+.week b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.week .today{background:var(--ink);color:var(--sheet)}
+.archive{margin-top:22px}
+.archive ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.archive a{display:inline-block;font-family:var(--f-mono);font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--hair);padding:6px 10px}
+.archive a:hover{border-color:var(--rule)}
+.archive a[aria-current]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.colophon{text-align:center;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-soft);margin-top:18px;letter-spacing:.05em}
+
+@page{size:A4;margin:12mm}
+@media print{
+  :root,:root[data-theme="dark"]{color-scheme:light;--paper:#fff;--sheet:#fff;--ink:#111;--ink-soft:#444;--rule:#111;--hair:#bbb;--spot:#a8262e;--found:#e9d98c}
+  body{padding:0;font-size:11pt;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:none;margin:0;padding:0;box-shadow:none;break-after:page}
+  .sheet:last-of-type{break-after:auto}
+  .fig,.fact,.book,.tip,.zhbox,.recipe>div,.riddles li,.ws-wrap{break-inside:avoid}
+  .readlink{border:0;padding:0;text-decoration:underline}
+  .readlink::after{content:" " attr(href);font-weight:400;font-size:9pt;word-break:break-all}
+  .ws-status,.archive{display:none}
+  .riddles details>*:not(summary){display:none}
+}
+@media (max-width:860px){
+  .with-side,.puzzles,.recipe{grid-template-columns:1fr}
+  .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:18px}
+  .week{grid-template-columns:repeat(4,1fr);row-gap:10px}
+  .week div:nth-child(5){border-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .mast{grid-template-columns:1fr}
+  .ear{display:none}
+  .brief{grid-template-columns:1fr}
+  .story{padding-right:0}
+  .story + .story{padding-left:0;border-left:0;border-top:1px solid var(--hair);padding-top:16px}
+  .cols{column-count:1}
+  .ws td{width:26px;height:26px;font-size:14px}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .week div:nth-child(odd){border-left:0}
+}
+/* Print keeps the desktop column layout on A4 */
+@media print{
+  .with-side{grid-template-columns:2.2fr 1fr;gap:20px}
+  .side{border-left:1px solid var(--hair);padding-left:16px;border-top:0;padding-top:0}
+  .recipe{grid-template-columns:1fr 1.4fr}
+  .puzzles{grid-template-columns:auto 1fr}
+  .week{grid-template-columns:repeat(7,1fr)}
+  .week div{border-left:1px solid var(--hair)}
+  .week div:first-child{border-left:0}
+  .ear{max-width:150px}
+}
+/* Highlights-style boxes */
+.timeline{font-size:16px;line-height:1.7;border-left:3px solid var(--spot);padding-left:12px}
+.timeline b{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;display:inline-block;min-width:68px}
+.sfx{font-family:var(--f-head);font-size:22px;color:var(--spot);letter-spacing:.04em}
+.weird,.tryit{break-inside:avoid;margin:8px 0 16px;padding:12px 14px;font-size:15.5px}
+.weird{background:var(--found)}
+.weird ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.weird .box-label,.tryit .box-label{margin-bottom:8px}
+.tryit{border:2px dashed var(--rule)}
+.tryit p{margin-bottom:.5em}
+.small{font-size:14px;color:var(--ink-soft)}
+/* Future You */
+.future-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+.future-grid>div{padding:0 18px;border-left:1px solid var(--hair);font-size:15.5px}
+.future-grid>div:first-child{padding-left:0;border-left:0}
+.future-grid>div:last-child{padding-right:0}
+@media (max-width:860px){.future-grid{grid-template-columns:1fr;gap:16px}.future-grid>div{padding:0;border-left:0}}
+@media print{.future-grid{grid-template-columns:repeat(3,1fr)}.future-grid>div{padding:0 12px;border-left:1px solid var(--hair)}.future-grid>div:first-child{padding-left:0;border-left:0}}
+/* Wednesday: quiz + riddles side by side, case-file boxes */
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:start}
+.duo h2{font-size:32px;line-height:1.05;margin-bottom:6px}
+.got{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);margin-left:10px;cursor:pointer}
+.quiz-score{font-family:var(--f-mono);font-size:13.5px;margin-top:14px;color:var(--spot);min-height:1.4em}
+.exhibit{break-inside:avoid;border:1px solid var(--rule);padding:10px 14px;margin:8px 0 14px;font-size:15.5px}
+.exhibit .box-label{color:var(--spot)}
+.exhibit ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.tryit details summary,.exhibit details summary,.future details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot);letter-spacing:.04em}
+.fig.diagram img{aspect-ratio:auto;object-fit:contain;filter:none;background:#fff}
+.fig.tall img{aspect-ratio:auto}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+@media print{.duo{grid-template-columns:1.15fr 1fr}.got,.quiz-score{display:none}.exhibit details>*:not(summary),.tryit details>*:not(summary),.future details>*:not(summary){display:none}}
+/* Daily story */
+.tale h2{font-size:clamp(34px,4.8vw,54px);line-height:1.02}
+.tale-intro{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0 4px;margin:6px 0 18px;font-size:16px;column-count:2;column-gap:26px}
+.tale .cols{column-count:2}
+.tale .end{font-family:var(--f-mono);font-size:12px;color:var(--spot);text-align:center}
+.tale-extras{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px;font-size:15.5px}
+.tale-extras dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.tale-extras dt{font-weight:600}
+.tale-extras dd{margin:0;color:var(--ink-soft)}
+.tale-extras ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+@media (max-width:640px){.tale-intro,.tale .cols{column-count:1}.tale-extras{grid-template-columns:1fr}}
+@media print{.tale-extras{grid-template-columns:1fr 1.3fr}}
+</style>
+<style>
+/* Thursday: comic strip + fun facts */
+.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.comic svg{display:block;width:100%;height:auto;border:2px solid var(--rule);background:var(--sheet);color:var(--ink)}
+.comic .bub{fill:var(--sheet);stroke:currentColor;stroke-width:1.5}
+.comic text{fill:currentColor;font-family:var(--f-body);font-size:12.5px}
+.comic text.sfx-t{font-family:var(--f-head);font-size:22px;fill:var(--spot)}
+.comic text.cap{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em}
+.comic .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.comic .solid{fill:currentColor}
+.comic .stain{fill:#9a6a3a;opacity:.75}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12px;border-top:2px solid var(--rule)}
+.facts-grid>div{padding:12px 14px;border-left:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:15px}
+.facts-grid>div:nth-child(4n+1){border-left:0;padding-left:0}
+.facts-grid b.n{display:block;font-family:var(--f-head);font-size:30px;line-height:1;color:var(--spot);margin-bottom:4px}
+.poem{font-size:24px;line-height:1.9;letter-spacing:.12em;text-align:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin:8px 0 12px}
+.voice{break-inside:avoid;border-left:3px solid var(--spot);padding:6px 0 6px 12px;margin:0 0 14px;font-size:15.5px;font-style:italic}
+.voice b{font-style:normal;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--spot)}
+.count{font-family:var(--f-head);font-size:40px;line-height:1;color:var(--spot);float:left;margin:0 10px 0 0}
+@media (max-width:860px){.comic{grid-template-columns:repeat(2,1fr)}.facts-grid{grid-template-columns:1fr 1fr}.facts-grid>div:nth-child(4n+1){border-left:1px solid var(--hair);padding-left:14px}.facts-grid>div:nth-child(2n+1){border-left:0;padding-left:0}}
+@media (max-width:480px){.comic{grid-template-columns:1fr}.facts-grid{grid-template-columns:1fr}.facts-grid>div{border-left:0!important;padding-left:0!important}}
+@media print{.comic{grid-template-columns:repeat(4,1fr)}.facts-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+
+
+<!-- ==================== PAGE A1 ==================== -->
+<article class="sheet" aria-label="Front page">
+  <div class="folio"><span>Vol. I · No. 7</span><span>Page A1</span><span>Singapore edition</span></div>
+
+  <header class="mast">
+    <div class="ear"><b>Read time</b>15 minutes, plus 2 news links and a 9-minute story</div>
+    <div class="title">
+      <h1>The Little Lion Daily</h1>
+      <div class="zh">小狮日报</div>
+    </div>
+    <div class="ear r"><b>New episode</b>Juni of the Desert, Episode 2 · Page A3</div>
+  </header>
+  <div class="dateline">
+    <span>Monday, 30 November 2026</span>
+    <span>星期一 · 十一月三十日</span>
+    <span>Price: free for curious minds</span>
+  </div>
+
+  <!-- Today's news: links only -->
+  <section class="brief" aria-label="Today's news">
+    <div class="story">
+      <div class="kicker">Today's news · Weather &amp; climate</div>
+      <h2>Singapore's year-end 'winter' unlikely to be affected by El Nino: Experts</h2>
+      <div class="src">The Straits Times · Environment · 29 Nov 2026</div>
+      <p class="why">Why read it: Singapore's "winter" is our cooler, wetter stretch at the end of the year. El Niño is a warming of the Pacific Ocean that can shift weather around the world (find out how on A2). According to the summary, experts think it is unlikely to spoil this year's cool spell, but it could make the dry weather around February and March even drier. As you read, ask: what would a drier-than-usual February mean for our reservoirs, our plants, and your outdoor CCA?</p>
+      <a class="readlink" href="https://www.straitstimes.com/singapore/environment/el-nino-unlikely-to-compromise-singapores-year-end-winter-of-cooler-weather-experts" target="_blank" rel="noopener">Read on The Straits Times →</a>
+    </div>
+    <div class="story">
+      <div class="kicker">今日中文新闻 · 联合早报【早知】</div>
+      <h2 class="zh">【早知】国际海事组织净零排放框架会如何影响新加坡？</h2>
+      <div class="src">联合早报 · 新加坡 · 2026年11月30日</div>
+      <p class="zh-body why">为什么值得读：从标题看，这是一篇帮你"先搞懂"的解说文章。摘要说，新加坡海事及港务管理局近年来加大力度，扩大船舶加注燃料（给船"加油"）的来源，目标是在2050年前实现净零排放；新加坡作为国际海事组织（IMO）的成员国，也积极参与"净零排放框架"的讨论。读的时候想一想：一艘巨型货轮如果不烧传统燃油，还能烧什么？这对一个靠港口和航运起家的国家，意味着什么机会和挑战？</p>
+      <a class="readlink" href="https://www.zaobao.com.sg/news/singapore/story20261130-10049713" target="_blank" rel="noopener">在联合早报阅读 →</a>
+    </div>
+  </section>
+
+  <div class="with-side">
+    <section class="feature">
+      <div class="kicker">Brain science · Case file · 6 min read + 2 experiments</div>
+      <h2>Go on, tickle yourself. (You can't.)</h2>
+      <p class="deck">Your little brother can reduce you to helpless giggles with one finger. You, with the very same finger, get nothing. Blame the fortune-teller living inside your skull.</p>
+      <div class="byline">By the Little Lion mind desk</div>
+      <div class="cols">
+        <p class="dropcap">Try it right now. Put down your phone, wiggle your fingers under your own arm, and give it your best shot.</p>
+        <p>Nothing, right? A mild itch, maybe. Now imagine someone creeping up behind you on the sofa and doing <i>exactly</i> the same thing. You'd be squirming off the cushion before their fingers even landed.</p>
+        <p>Same fingers. Same armpit. Totally different result. People have been puzzled by this for a very long time: a collection of science questions attributed to Aristotle, written more than 2,000 years ago, already asks why nobody can tickle themselves. The full answer had to wait until the late 1990s. And a robot.</p>
+
+        <p class="timeline"><b>Clue 1</b> <b>Your brain is a fortune-teller</b></p>
+        <p>Every time you move, your brain sends orders to your muscles. But it also keeps a copy of those orders, which scientists call an <b>efference copy</b>. A wrinkly part at the back of your brain, the <b>cerebellum</b> (Latin for "little brain"), helps use that copy to <i>predict</i> what the movement is going to feel like.</p>
+        <p>When the real feeling arrives, your brain checks it against the prediction. If they match, it turns the volume down. Why bother? Because your body touches itself all day long: your tongue in your mouth, your elbow on the desk, your fingers on your pen. If you felt all of that at full strength, you'd miss the one touch that really matters, like an ant marching up your leg during PE on the school field.</p>
+        <p>A tickle works partly by surprise. Your own fingers can't surprise you. Your brain read the script before the show began.</p>
+
+        <p class="timeline"><b>Clue 2</b> <b>The tickle robot</b></p>
+        <p>At University College London, neuroscientist <b>Sarah-Jayne Blakemore</b> and her colleagues <b>Daniel Wolpert</b> and <b>Chris Frith</b> built a machine to test the idea. Volunteers moved a little handle with one hand. A robot copied the movement and brushed a soft piece of foam across the palm of their other hand.</p>
+        <p>When the robot copied them instantly, the touch felt weak, just like tickling yourself. Then the scientists added a tiny delay, or made the foam move in a slightly different direction from the hand. The more the robot "disobeyed", the more ticklish it felt. With a delay of about a fifth of a second, people rated it about as ticklish as a touch they didn't control at all.</p>
+        <p>So you <i>can</i> tickle yourself. You just need a robot clumsy enough to fool your brain.</p>
+
+        <div class="fact">About 0.2 seconds<small>The delay that made a self-controlled robot's touch feel about as ticklish as someone else's (Blakemore and colleagues, 1999)</small></div>
+
+        <p class="timeline"><b>Clue 3</b> <b>Why sibling fights get worse</b></p>
+        <p>The same fortune-teller explains something you may have seen at home. In a 2003 experiment, a team led by <b>Sukhwinder Shergill</b> (with Wolpert again) paired volunteers up. One pressed down on the other's finger with a small lever. The other then had to press back with <i>exactly</i> the same force. Then they swapped. Round after round.</p>
+        <p>Everybody was sure they were matching fairly. But each person pressed harder than the last push, because their own push felt weaker to them than it really was. Within a few rounds, the forces had climbed steeply. The researchers called their paper "Two Eyes for an Eye".</p>
+        <p>Sound familiar? <i>"He poked me harder first!"</i> Both siblings may honestly believe it. Each brain is quietly turning down its <i>own</i> pokes, not the other person's.</p>
+
+        <div class="weird">
+          <div class="box-label">Weird but true · Tickle edition</div>
+          <ul>
+            <li><b>There are two kinds of tickle.</b> The light, feathery, itchy kind (the ant on your leg) is called <i>knismesis</i>. The poke-in-the-ribs kind that makes you laugh is <i>gargalesis</i>. Two American psychologists gave them these names in 1897.</li>
+            <li><b>Rats laugh.</b> The neuroscientist Jaak Panksepp found that rats tickled by hand make chirps too high-pitched for human ears to hear, and keep coming back for more.</li>
+            <li><b>So do apes.</b> Tickled young chimpanzees, gorillas, bonobos and orangutans make a breathy, panting laugh. A 2009 study comparing their tickle sounds with ours suggested human laughter began with a common ancestor of us and the great apes.</li>
+            <li><b>Laughing is not the same as enjoying.</b> You can laugh hard while being tickled and still badly want it to stop. So the rule is simple: when someone says stop, you stop.</li>
+          </ul>
+        </div>
+        <div class="tryit">
+          <div class="box-label">Try this · Aristotle's illusion (1 minute)</div>
+          <p>Cross your middle finger over your index finger. Close your eyes. Gently roll a marble, a pea, or the tip of your own nose in the gap between the two crossed fingertips.</p>
+          <details><summary>What happened?</summary><p class="small">Many people feel <b>two</b> noses. Normally, the outer edges of those two fingertips can't both touch one small object at the same time, so your brain makes its usual prediction: "two touches, two objects". It's called Aristotle's illusion because he described it more than 2,000 years ago.</p></details>
+        </div>
+        <div class="tryit">
+          <div class="box-label">You decide · The fair-poke test (5 minutes, with a friend)</div>
+          <p>Take turns pressing one finger on the back of each other's hand. Each person tries to copy the last press <i>exactly</i>. Do five rounds each. Keep it gentle, and stop at once if it hurts.</p>
+          <p class="small">Did the presses creep up? Who did each of you think "started it"? Now, the next time a quarrel escalates, you'll know one reason why.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="quote">
+        <div class="box-label">Quote of the day</div>
+        <blockquote>"In the fields of observation, chance favours only the prepared mind."</blockquote>
+        <cite>Louis Pasteur · lecture at Lille, 1854</cite>
+        <p>Pasteur, the French scientist behind pasteurised milk and early vaccines, meant that lucky discoveries happen to people who are ready to notice them. Juni's flour trap on A3 is a prepared mind at work.</p>
+      </section>
+      <div class="joke">
+        <div class="box-label">Today's laugh</div>
+        <p>I wasn't originally going to get a brain transplant.</p>
+        <p class="punch">But then I changed my mind.</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">And another</div>
+        <p>Never start a conversation about infinity with a mathematician.</p>
+        <p class="punch">You'll never hear the end of it.</p>
+      </div>
+      <nav class="index" aria-label="Inside this edition">
+        <div class="box-label">Inside</div>
+        <ol>
+          <li><span>Today's news (2 links)</span><span>A1</span></li>
+          <li><span>Why you can't tickle yourself</span><span>A1</span></li>
+          <li><span>El Niño, the ocean's Christmas baby</span><span>A2</span></li>
+          <li><span>古诗一首 · 春夜喜雨</span><span>A2</span></li>
+          <li><span>Future You · Law</span><span>A2</span></li>
+          <li><span>Daily story: Juni of the Desert, Ep. 2</span><span>A3</span></li>
+          <li><span>Comic: The Self-Tickle Experiment</span><span>A4</span></li>
+          <li><span>Riddles &amp; jokes</span><span>A4</span></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</article>
+
+<!-- ==================== PAGE A2 ==================== -->
+<article class="sheet" aria-label="Page A2">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A2</span><span>Monday, 30 November 2026</span></div>
+
+  <div class="with-side" style="margin-top:0">
+    <section class="feature">
+      <div class="kicker">Weather explained · A story in four acts · 5 min read</div>
+      <h2>El Niño: the ocean's Christmas baby that can change your weather</h2>
+      <p class="deck">A patch of warm water on the far side of the Pacific can soak the deserts of Peru and dry out South-east Asia. Here's how one ocean rocks the whole planet, like water in a bathtub.</p>
+      <div class="byline">By the Little Lion weather desk</div>
+      <div class="cols">
+        <p class="timeline"><b>Act 1</b> <b>The fishermen notice</b></p>
+        <p class="dropcap">The sea off the coast of Peru is usually cold. Surprisingly cold, for the tropics. And it's full of fish. But fishermen there noticed that every year, around Christmas, a warm current drifted in, and every few years it came back much stronger and stayed for months. The fish vanished. Heavy rain fell on the desert coast.</p>
+        <p>They named the warm current after the Christ child, whose birthday it arrived near: <b>El Niño</b>, Spanish for "the boy". Today scientists use the name for those big, long-lasting warm spells, which turn up irregularly, roughly every two to seven years.</p>
+
+        <p class="timeline"><b>Act 2</b> <b>The sloshing bathtub</b></p>
+        <p>Most of the time, steady winds called the <b>trade winds</b> blow from east to west along the equator, from South America towards Asia. They push the warm surface water across the Pacific and pile it up on <i>our</i> side, around Indonesia and northern Australia. Warm sea means lots of evaporation, lots of towering clouds, and lots of rain. Sound like anywhere you know?</p>
+        <p>Off Peru, the water pushed away is replaced by cold water welling up from the deep. This <b>upwelling</b> carries nutrients that feed tiny plankton, which feed vast shoals of small fish.</p>
+        <p>Now weaken the trade winds. The pile of warm water sloshes back east, like bath water when you suddenly sit up. The upwelling off Peru weakens. And the rain clouds follow the warm water, away from us and towards the middle of the Pacific and the Americas. That's El Niño.</p>
+
+        <figure class="fig diagram">
+          <img src="../img/el-nino-conditions-noaa.jpg" alt="Diagram of the Pacific Ocean between Australia and Peru during El Niño. Weaker trade winds, a pool of warm water and rain clouds shifted towards the middle of the ocean, and weak upwelling near Peru" width="503" height="361">
+          <figcaption>During El Niño, the trade winds weaken, warm water and rain clouds drift east, and the cold upwelling off Peru weakens.<span class="credit">Diagram: NOAA / Wikimedia Commons, Public domain</span></figcaption>
+        </figure>
+
+        <p class="timeline"><b>Act 3</b> <b>The man who found the see-saw</b></p>
+        <p>In the early 1900s, a British scientist named <b>Gilbert Walker</b> was in India with a very serious job: work out why the monsoon rains sometimes failed, causing famines. He crunched mountains of weather records and found something odd. Air pressure across the Pacific behaves like a see-saw. When it's high on the western side, it tends to be low on the eastern side, and the other way round. He called it the <b>Southern Oscillation</b>.</p>
+        <p>Walker couldn't explain it. In 1969, the Norwegian-American meteorologist <b>Jacob Bjerknes</b> connected the dots: the air see-saw and the warm water off Peru were two halves of the same machine, the winds pushing the water and the water steering the winds. Today the whole thing is called <b>ENSO</b>: El Niño–Southern Oscillation. Its opposite phase, when the trade winds blow extra hard, is called <b>La Niña</b>, "the girl". La Niña tends to bring wetter weather to our part of the world.</p>
+
+        <p class="timeline"><b>Act 4</b> <b>What it means for Singapore</b></p>
+        <p>El Niño years tend to bring warmer, drier weather to South-east Asia. Dry forests and peatlands burn more easily, which is why strong El Niño years such as 1997 and 2015 were also bad haze years for Singapore. In today's news on A1, experts say El Niño is unlikely to spoil our cool, wet year-end spell, but it could make the dry season around February and March even drier.</p>
+
+        <div class="weird">
+          <div class="box-label">Weird but true · El Niño edition</div>
+          <ul>
+            <li><b>It heats the whole planet.</b> El Niño releases heat stored in the ocean, so years with a strong El Niño are often among the world's hottest on record.</li>
+            <li><b>Deserts can bloom.</b> Heavy El Niño rain can fall on the coastal deserts of Peru, which normally hardly see any.</li>
+            <li><b>The great anchovy crash.</b> The 1972–73 El Niño, on top of heavy overfishing, helped wreck Peru's anchoveta fishery, then one of the biggest fisheries on Earth.</li>
+          </ul>
+        </div>
+        <div class="tryit">
+          <div class="box-label">Try this · El Niño in a lunchbox (5 minutes)</div>
+          <p>Fill a long, rectangular container with water. Sprinkle a pinch of pepper or a few torn paper bits on the surface. Now blow steadily across the water from one end through a straw, or use a hairdryer on the <b>cool</b> setting (keep it well away from the water). Those are your trade winds. Watch the "warm surface water" (the floating bits) pile up at the far end, your Indonesia.</p>
+          <p>Now stop blowing all at once.</p>
+          <details><summary>What happened?</summary><p class="small">The water and the floating bits slosh back towards your end, your Peru. That's El Niño in miniature: when the wind eases, the piled-up water rushes back across the ocean.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="zhbox">
+        <div class="box-label">古诗一首</div>
+        <div class="idiom" style="font-size:30px;letter-spacing:.12em">春夜喜雨</div>
+        <div class="py">唐 · 杜甫 · 约761年</div>
+        <div class="poem">好雨知时节，<br>当春乃发生。<br>随风潜入夜，<br>润物细无声。<br>野径云俱黑，<br>江船火独明。<br>晓看红湿处，<br>花重锦官城。</div>
+        <p><b>背景：</b>杜甫晚年在成都郊外建了一座草堂，过了几年比较安稳的日子。这首诗写的是一个春天的夜晚，一场及时雨悄悄落下。诗题里的"喜"字，就是全诗的心情。</p>
+        <p><b>白话：</b>好雨好像懂得季节，春天正需要它，它就来了。它跟着春风，悄悄地在夜里落下，无声无息地滋润万物。田野的小路和天上的云都是一片漆黑，只有江上渔船的一点灯火亮着。等到天亮，看那被雨打湿的红花，沉甸甸地开满了锦官城（成都的旧称）。</p>
+        <p><b>道理：</b>雨"知时节"，来得正是时候，就是好雨。A2版说的厄尔尼诺（El Niño）正好相反：它会打乱雨"该来的时候"，让有的地方旱，有的地方涝。农民最怕的，往往不是没有雨，而是雨来得不是时候。</p>
+        <p><b>想一想：</b>"润物细无声"后来常被用来形容好老师、好父母：默默地影响你，你却几乎感觉不到。你身边有这样的人吗？</p>
+        <p><b>小考考：</b>"花重锦官城"的"重"怎么读？是什么意思？</p>
+        <details><summary>看答案</summary><p>读 zhòng。花朵沾满了雨水，显得沉甸甸的。不是"重新"的 chóng。</p></details>
+      </section>
+    </aside>
+  </div>
+
+  <hr class="rule-sec">
+
+  <section class="future" aria-label="Future You">
+    <div class="future-head">
+      <div class="kicker">Future You · Law</div>
+      <h2>How sure is "sure"? Burden of proof and reasonable doubt</h2>
+    </div>
+    <div class="future-grid">
+      <div>
+        <div class="box-label">Know this</div>
+        <p>A court can never be 100% certain about what really happened. So the law asks two smaller questions. First, <b>who has to prove it?</b> That's the <b>burden of proof</b>. Second, <b>how convincingly?</b> That's the <b>standard of proof</b>.</p>
+        <p>In a criminal case in Singapore, as in other common law countries, the prosecution must prove the accused is guilty <b>beyond reasonable doubt</b>. The accused does not have to prove they are innocent. In a civil case, such as a dispute over a contract or who caused an accident, the standard is lower: the <b>balance of probabilities</b>, meaning "more likely than not".</p>
+        <p>Why the difference? Because wrongly punishing an innocent person is treated as a far worse mistake. In the 1760s, the English judge William Blackstone wrote that it is better for ten guilty persons to escape than for one innocent person to suffer.</p>
+      </div>
+      <div>
+        <div class="box-label">Try this</div>
+        <p>For each case, decide: has it been shown (a) <b>more likely than not</b>? (b) <b>beyond reasonable doubt</b>?</p>
+        <p class="small"><b>1.</b> A neighbour's window is smashed. Three kids were playing football downstairs. The ball found inside her flat has your name written on it. <b>2.</b> A bicycle is stolen from the void deck. A man in a red cap was seen nearby. Your classmate's dad owns a red cap. <b>3.</b> A tuition centre says a parent never paid March's fee. The parent shows a bank transfer for the right amount on the right date, but with no reference note.</p>
+        <details><summary>Our verdicts</summary><p class="small"><b>1.</b> Probably (a): it's likely your ball, kicked by your group. But (b)? Any of the three could have kicked it, and someone might have borrowed your ball. That's a reasonable doubt. <b>2.</b> Neither. Thousands of people own red caps. <b>3.</b> The parent's record makes it more likely than not that the fee was paid, so the centre's claim probably fails on (a). Notice how a single document can tip the balance.</p></details>
+      </div>
+      <div>
+        <div class="box-label">For your application</div>
+        <p>Singapore's university law schools are the <b>NUS Faculty of Law</b>, <b>SMU's Yong Pung How School of Law</b> and the <b>SUSS School of Law</b>. Law admissions usually look at more than grades, and the process can change from year to year, so always check each school's official website for the current requirements.</p>
+        <p>Start building real experience now. Many Singapore court judgments are published online: pick a short one and summarise it in five lines (facts, issue, decision, reason, your opinion). Try debate, mock trial or moot competitions. And keep a <b>reasoning log</b>: once a week, take a news story and write down who would have to prove what, and to what standard. That's thinking like a lawyer.</p>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== STORY PAGE ==================== -->
+<article class="sheet" aria-label="Page A3 story">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A3 · Daily story</span><span>Monday, 30 November 2026</span></div>
+
+  <section class="tale">
+    <div class="kicker">Daily story · Juni of the Desert · Episode 2 · about 9 minutes</div>
+    <h2>The Thief Who Paid in Pebbles</h2>
+    <div class="byline">A Little Lion original series</div>
+    <div class="tale-intro">
+      <p><b>Before you read.</b> Welcome back to Tucson, Arizona. In Episode 1, 14-year-old Juniper "Juni" Castillo worked out why a giant saguaro cactus got fatter after a storm. Now it's late October. The summer monsoon is over, the nights are getting chilly, and Professor, the family's 60-year-old desert tortoise, has gone very quiet.</p>
+      <p>This time, things are going missing from Abuelo Tomás's repair shop, and the thief leaves strange "payments" behind. Collect the clues with Juni and see if you can name the culprit before she does. Everything in this story about the thief's real-life habits is true. Juni's pen pal, Wei Ling, is in Singapore, 15 hours ahead.</p>
+    </div>
+    <div class="cols">
+      <p class="voice"><b>Voice note from Wei Ling · Singapore · 8.40 pm</b>"Juni! A monkey just stole my auntie's bread at MacRitchie. Out of her actual HAND. She is still shouting about it. Do you have thieves like that in Arizona?"</p>
+      <p class="voice"><b>Voice note from Juni · Tucson · 5.40 am</b>"Funny you should ask."</p>
+      <p class="dropcap">The first thing to disappear was a brass key.</p>
+      <p>It was a small key, the kind you use to wind up an old clock, and it had been sitting on Abuelo Tomás's workbench beside a wooden mantel clock that had not chimed since 1987. The clock belonged to Mrs. Ortiz from down the street. She wanted it chiming in time for her granddaughter's <i>quinceañera</i>, her fifteenth birthday party, in three weeks.</p>
+      <p>On Monday evening, the key was there. On Tuesday morning, it was gone.</p>
+      <p>In its place was a pebble.</p>
+      <p>"A pebble," said Abuelo, holding it up to the light as if it might turn out to be a diamond. "Smooth. Grey. About the size of a bean." He pushed his glasses up onto his forehead, where they joined two other pairs. "Somebody is making fun of me."</p>
+      <p>Juni took the pebble, dropped it into a sandwich bag, and wrote on the bag in marker: <b>EXHIBIT A</b>.</p>
+      <p>On Wednesday, a coil of copper wire vanished from the shelf by the back door. In its place lay a chunk of cholla cactus: a short, fat, furry-looking segment covered in pale spines. Anyone in Tucson will tell you that cholla segments break off if you so much as look at them, and then hook onto your sock and follow you home. <b>EXHIBIT B</b> went into its bag with the help of barbecue tongs.</p>
+      <p>On Thursday, one of Abuelo's many pairs of reading glasses disappeared from the workbench. In its place: a dry, curly brown pod from a mesquite tree. <b>EXHIBIT C</b>.</p>
+      <p>"It's a trade," said Juni, laying the three bags out in a row. "Somebody keeps taking our stuff and leaving desert stuff instead."</p>
+      <p>"A polite thief," said Abuelo. "In my day, thieves didn't leave change."</p>
+      <p>Juni opened her field notebook and wrote at the top of a fresh page: <b>THE CASE OF THE POLITE THIEF</b>. Then she wrote <b>THEORIES</b>, and underlined it twice.</p>
+      <p><b>Theory 1: Mr. Herrera.</b> Their neighbour across the street did love a joke. But Mr. Herrera had once borrowed a wrench and returned it with a three-page letter of apology for keeping it a day late. Also, he had been in Phoenix visiting his cousin all week. Crossed out.</p>
+      <p><b>Theory 2: Professor.</b> This was Abuelo's theory.</p>
+      <p>"He has a motive," Abuelo said darkly. "He has never forgiven me about the lettuce."</p>
+      <p>Juni went out into the yard to check. At the far end of the yard, the mouth of Professor's burrow was dark and still. As the desert cooled down each autumn, desert tortoises spent more and more time underground, and through the cold months they would barely come out at all. Juni had last seen Professor eight days ago, when he had looked at her with enormous disapproval and reversed slowly into his hole. There was a fresh line of sand across the entrance, smooth and untouched. Nobody had come out.</p>
+      <p>"Professor," Juni reported, "has the best alibi in Tucson. He was asleep."</p>
+      <p>Crossed out.</p>
+      <p><b>Theory 3.</b> Juni looked at what she knew. Everything taken was small. Everything taken was metal, and a bit shiny. Things only went missing overnight. And whatever it was, it came and went through the back door, which had a gap underneath it so wide you could slide a paperback book through.</p>
+      <p>"Something small," Juni said slowly, "that comes out at night, and likes shiny things."</p>
+      <p>She didn't want to guess. Guessing was how you ended up blaming tortoises. She wanted evidence.</p>
+      <p>That evening, after Abuelo closed the shop, Juni set a trap. Not a trap that would hurt anything, but a <i>test</i>. On the workbench she laid out a row of objects: a shiny spoon, a bottle cap, a crumpled ball of aluminium foil, a wooden clothes peg and a pink rubber eraser. Shiny things and dull things, side by side. If her theory was right, only the shiny things would be touched.</p>
+      <p>Then she took the bag of flour from the kitchen and sprinkled a thin white path across the floor, from the gap under the back door all the way to the bench.</p>
+      <p>Abuelo watched from the doorway. "If you are baking," he said, "I want the first tortilla."</p>
+      <p>"I'm catching a thief."</p>
+      <p>"With flour?"</p>
+      <p>"With <i>data</i>."</p>
+      <p>Juni was up before the sun. She tiptoed into the shop and switched on the light.</p>
+      <p>The spoon was still there. So were the bottle cap, the clothes peg and the eraser. The foil ball was gone. In its place lay a shrivelled red fruit from a prickly pear cactus.</p>
+      <p>And the flour was full of footprints.</p>
+      <p>They were tiny. Juni crouched down with her magnifying glass. The front feet had left four little toe marks each. The back feet, slightly bigger, had left five. Between the footprints, here and there, ran a thin wavy line, as if something long and skinny had been dragged along behind.</p>
+      <p>"A tail," Juni whispered.</p>
+      <p>The tracks ran in a neat line from the bench to the gap under the door. Juni opened it. Outside, on the hard dirt, the flour prints faded away. But a little further on, lying on the ground like a trail of breadcrumbs, were three more pieces of cholla cactus. They led straight to the rusty old pickup truck parked behind the shop. That truck hadn't moved since before Juni was born.</p>
+      <p>Juni lay flat on her stomach and shone her torch underneath it.</p>
+      <p>Tucked against the back wheel was a heap. A <i>big</i> heap, as wide as a car tyre, made of sticks, dry leaves, mesquite pods, bits of bone, and dozens and dozens of cholla segments. And here and there, poking out of it, something glittered in the torchlight.</p>
+      <p>"ABUELO!"</p>
+      <p>Abuelo arrived in his slippers, got down on his knees with a great deal of creaking, and looked.</p>
+      <p>Then he started to laugh. "Of course. A <i>pack rat</i>. My father used to call them trade rats."</p>
+      <p>The real name, Abuelo explained, was <b>woodrat</b>. They were wild desert rodents with big dark eyes, big round ears, and furry tails, much cuter than the rats in cartoons. They came out at night and collected things to build their nests: sticks, seeds, bones, and anything that caught their eye, especially shiny objects.</p>
+      <p>"But why leave a pebble?" asked Juni.</p>
+      <p>"The old story is that a pack rat carrying one thing will see something it likes better, drop what it's carrying, and take the new treasure instead. So it <i>looks</i> like a trade." Abuelo shrugged. "It's not paying you, mija. It just has its hands full."</p>
+      <p>"Paws," said Juni. "And the cactus?"</p>
+      <p>"Ah. That's the clever part. Who wants to stick their nose into a pile of cholla spines? Not a coyote. Not a snake. It's a fortress."</p>
+      <p>Juni was writing so fast she had to shake her hand out. "Why do you know all this?"</p>
+      <p>"Because," said Abuelo, "when I was your age, a pack rat stole my harmonica."</p>
+      <p>That night, Juni read everything about woodrats in the library app, and she found the best fact of all. A woodrat's heap is called a <b>midden</b>. In dry caves and rock shelters, where rain never reaches, a midden can last for thousands of years, glued together by the rats' own urine, which dries into a hard, shiny crust. Scientists dig into old middens and find perfectly preserved scraps of seeds, leaves and twigs. Some of those middens are more than 10,000 years old. By working out which plants the rats collected, scientists can tell what the desert looked like during the Ice Age, when parts of the Sonoran Desert were covered in woodland.</p>
+      <p>"So it isn't a junk heap," Juni told Abuelo at breakfast. "It's a library."</p>
+      <p>Abuelo sipped his coffee. "A library that smells like a rat's bathroom."</p>
+      <p>The next problem was getting the key back. Abuelo wanted to drag the whole heap out with a rake. Juni was horrified.</p>
+      <p>"It's somebody's <i>house</i>," she said. "And it's full of cactus. And you shouldn't touch wild animals' nests with your bare hands anyway."</p>
+      <p>So they did it Juni's way. In the middle of the day, when the woodrat would be fast asleep deep inside, Juni put on Abuelo's thick leather work gloves. With the long barbecue tongs, slowly and carefully, she plucked three shiny things from the outside edge of the midden, where they had been wedged in like decorations: one brass key, one pair of reading glasses, and one ball of aluminium foil.</p>
+      <p>The copper wire was woven deep into the nest, right through the middle.</p>
+      <p>"Leave it," said Abuelo. "The rat is using it better than I was."</p>
+      <p>Before she left, Juni placed one shiny bottle cap at the edge of the heap. "Fair is fair," she said. "It's a trade."</p>
+      <p>That afternoon, Abuelo wound Mrs. Ortiz's clock with the little brass key. He fiddled with a spring, tightened something with a screwdriver the size of a toothpick, and closed the back.</p>
+      <p>The clock went <i>bong</i>.</p>
+      <p>It went <i>bong</i> four more times, because it was five o'clock. It was a soft, golden sound, like a bell at the bottom of a well. When Mrs. Ortiz came to collect it, she cried a little, and said it had last chimed on the day her husband had set it, and she paid Abuelo with a whole tray of tamales.</p>
+      <p class="voice"><b>Voice note from Juni · Tucson · 9.10 pm</b>"Case closed. Our thief was a woodrat that leaves change. Yours is a monkey that doesn't. Tell your auntie to hold her bread tighter."</p>
+      <p class="voice"><b>Voice note from Wei Ling · Singapore · 12.25 pm</b>"She says your rat has better manners than our monkeys. Also she wants to know if it can fix clocks."</p>
+      <p>The next morning, Juni went into the shop to check her flour, just in case. There were fresh footprints. The foil ball she had brought back from the midden was gone again.</p>
+      <p>And in its place on the workbench, neatly folded, lay a pair of reading glasses.</p>
+      <p>Juni picked them up. They had thick black frames and a tiny piece of tape on one arm. They were not Abuelo's.</p>
+      <p>From across the street came a loud, familiar voice. It was Mr. Herrera, home from Phoenix, standing on his porch in his dressing gown.</p>
+      <p>"Has anybody," he shouted to the whole neighbourhood, "seen my <i>glasses</i>?"</p>
+      <p class="end">— THE END —</p>
+      <figure class="fig">
+        <img src="../img/white-throated-woodrat.jpg" alt="A grey-brown woodrat with big dark eyes and large round ears peeking out from between the spiny pads of a prickly pear cactus" width="960" height="720">
+        <figcaption>Meet the thief: a white-throated woodrat, a pack rat common around Tucson, peeking out from its prickly-pear hideout.<span class="credit">Photo: Gregory "Slobirdr" Smith / Wikimedia Commons, CC BY-SA 2.0</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../img/packrat-midden-saguaro.jpg" alt="A large heap of sticks, dry plant material and rocks on the desert ground, with a dark entrance hole, surrounded by prickly pear cacti" width="960" height="653">
+        <figcaption>A real woodrat midden in Saguaro National Park, just outside Tucson. Look for the dark doorway near the middle.<span class="credit">Photo: Saguaro National Park (NPS) / Wikimedia Commons, Public domain</span></figcaption>
+      </figure>
+    </div>
+    <div class="tale-extras">
+      <div>
+        <div class="box-label">Glossary</div>
+        <dl>
+          <dt>quinceañera</dt><dd>a celebration of a girl's 15th birthday in many Latin American families</dd>
+          <dt>cholla</dt><dd>a spiny desert cactus whose segments snap off easily, said "CHOY-ah"</dd>
+          <dt>mesquite</dt><dd>a tough desert tree with long bean-like seed pods</dd>
+          <dt>exhibit</dt><dd>an object shown as evidence in an investigation or trial</dd>
+          <dt>alibi</dt><dd>proof that a suspect was somewhere else when something happened</dd>
+          <dt>midden</dt><dd>a heap of collected or thrown-away material; here, a woodrat's nest-pile</dd>
+          <dt>mija</dt><dd>Spanish for "my daughter", used fondly for any girl in the family</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="box-label">Talk about it</div>
+        <ol>
+          <li>Juni lays out shiny <i>and</i> dull objects in her test. Why does she need the dull ones? (Scientists call them a "control".)</li>
+          <li>Abuelo wanted to rake out the whole nest. Juni refused. Was she right? What would you have done to get the key back?</li>
+          <li>Singapore has its own wild "thieves", like the long-tailed macaques at MacRitchie. Why do you think feeding wild animals makes the problem worse?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== PAGE A4 ==================== -->
+<article class="sheet" aria-label="Page A4">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A4 · Monday funnies</span><span>Monday, 30 November 2026</span></div>
+
+  <section aria-label="Comic strip">
+    <div class="kicker">Monday comic · an original Little Lion strip</div>
+    <h2 style="font-size:32px;line-height:1.05">The Self-Tickle Experiment</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="girl" viewBox="0 0 60 120">
+          <circle cx="30" cy="22" r="16" class="ln"/>
+          <path d="M15 18 Q20 2 32 5 Q44 3 46 18 Q38 10 30 12 Q22 10 15 18Z" class="solid"/>
+          <path d="M45 12 Q58 16 54 34 Q50 26 46 22Z" class="solid"/>
+          <circle cx="24" cy="23" r="1.8" class="solid"/><circle cx="36" cy="23" r="1.8" class="solid"/>
+          <path d="M30 38 L30 78 M30 78 L19 112 M30 78 L41 112" class="ln"/>
+          <path d="M18 44 L42 44 L46 82 L14 82Z" class="ln"/>
+        </symbol>
+        <symbol id="bro" viewBox="0 0 60 120">
+          <circle cx="30" cy="30" r="14" class="ln"/>
+          <path d="M16 26 L19 12 L24 20 L29 9 L33 19 L39 11 L41 21 L46 16 L44 28 Q30 20 16 26Z" class="solid"/>
+          <circle cx="25" cy="31" r="1.8" class="solid"/><circle cx="35" cy="31" r="1.8" class="solid"/>
+          <path d="M24 37 Q30 42 36 37" class="ln"/>
+          <path d="M30 44 L30 80 M30 80 L20 112 M30 80 L40 112" class="ln"/>
+          <path d="M19 50 L41 50 L42 82 L18 82Z" class="ln"/>
+        </symbol>
+        <symbol id="sofa" viewBox="0 0 160 70">
+          <path d="M8 22 Q8 6 24 6 H136 Q152 6 152 22 V40 H8Z" class="ln"/>
+          <rect x="2" y="36" width="156" height="22" rx="8" class="ln"/>
+          <path d="M14 58 V68 M146 58 V68" class="ln"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="comic" role="img" aria-label="Four-panel comic. Panel 1: a girl on the sofa tries to tickle herself for science and feels nothing. Panel 2: her little brother sneaks up and tickles her, and she bursts out laughing. Panel 3: she explains that the brain predicts your own touch and turns it down, so only a surprise tickle works. Panel 4: her brother asks why, then, she laughs at her own jokes, and she says her brain did not predict how funny she is.">
+      <svg viewBox="0 0 240 260" aria-hidden="true">
+        <text class="cap" x="8" y="16">1 · SUNDAY NIGHT, LIVING ROOM</text>
+        <use href="#sofa" x="40" y="186" width="160" height="70"/>
+        <use href="#girl" x="90" y="128" width="60" height="120"/>
+        <path d="M132 170 q6 -4 4 4 q-2 6 4 2 M138 160 l8 -4 M140 168 l9 0" class="ln"/>
+        <path d="M8 24 H232 V92 H140 L126 108 L126 92 H8Z" class="bub"/>
+        <text x="16" y="42">Science says nobody can</text>
+        <text x="16" y="58">tickle themselves. Test #1…</text>
+        <text x="16" y="80" font-style="italic">…nothing. Not even a giggle.</text>
+      </svg>
+      <svg viewBox="0 0 240 260" aria-hidden="true">
+        <text class="cap" x="8" y="16">2</text>
+        <use href="#sofa" x="10" y="186" width="160" height="70"/>
+        <use href="#girl" x="60" y="128" width="60" height="120"/>
+        <use href="#bro" x="168" y="128" width="60" height="120"/>
+        <path d="M184 186 L118 174 M118 174 l-6 -6 M118 174 l-7 2 M118 174 l-4 7" class="ln"/>
+        <text class="sfx-t" x="14" y="62">HAHAHA!</text>
+        <text x="14" y="84" font-weight="600">STOP!!</text>
+        <path d="M128 30 H232 V66 H206 L198 80 L196 66 H128Z" class="bub"/>
+        <text x="136" y="52">Tickle tickle!</text>
+      </svg>
+      <svg viewBox="0 0 240 260" aria-hidden="true">
+        <text class="cap" x="8" y="16">3</text>
+        <use href="#bro" x="22" y="128" width="60" height="120"/>
+        <use href="#girl" x="150" y="128" width="60" height="120"/>
+        <rect x="128" y="166" width="24" height="30" class="ln"/>
+        <path d="M132 174 H148 M132 181 H148 M132 188 H144" class="ln" stroke-width="1"/>
+        <path d="M8 24 H232 V108 H196 L184 124 L182 108 H8Z" class="bub"/>
+        <text x="16" y="42">My brain predicts my own</text>
+        <text x="16" y="58">touch and turns it down.</text>
+        <text x="16" y="74">Only a SURPRISE tickle</text>
+        <text x="16" y="90">gets through. Science!</text>
+      </svg>
+      <svg viewBox="0 0 240 260" aria-hidden="true">
+        <text class="cap" x="8" y="16">4</text>
+        <use href="#bro" x="22" y="128" width="60" height="120"/>
+        <use href="#girl" x="150" y="128" width="60" height="120"/>
+        <path d="M6 24 H134 V74 H64 L52 90 L52 74 H6Z" class="bub"/>
+        <text x="12" y="42" font-size="11.5">Then why do you</text>
+        <text x="12" y="56" font-size="11.5">laugh at your own</text>
+        <text x="12" y="70" font-size="11.5">jokes?</text>
+        <path d="M110 84 H234 V134 H196 L184 148 L184 134 H110Z" class="bub"/>
+        <text x="116" y="100" font-size="11.5">My brain did NOT</text>
+        <text x="116" y="114" font-size="11.5">predict how funny</text>
+        <text x="116" y="128" font-size="11.5">I am.</text>
+      </svg>
+    </div>
+  </section>
+
+  <hr class="rule-sec">
+
+  <section class="duo" aria-label="Riddles and jokes">
+    <div class="riddles">
+      <div class="kicker">Brain teasers</div>
+      <h2>Six riddles to start the week</h2>
+      <ol>
+        <li>I have a head and a tail, but no body and no legs. What am I?
+          <details><summary>Show answer</summary>A coin.</details></li>
+        <li>I'm an odd number. Take away one letter and I become even. What number am I?
+          <details><summary>Show answer</summary>SEVEN. Take away the S and you get EVEN.</details></li>
+        <li>Two fathers and two sons go fishing. Each catches exactly one fish, yet they bring home only three fish. Nobody lost or ate one. How?
+          <details><summary>Show answer</summary>There were only three people: a grandfather, his son, and his grandson. The middle one is both a father and a son.</details></li>
+        <li>What has to be broken before you can use it?
+          <details><summary>Show answer</summary>An egg.</details></li>
+        <li>字谜：一边绿，一边红，一边喜雨，一边喜风。（打一字）
+          <details><summary>看答案</summary>秋。左边"禾"是绿色的庄稼，喜欢雨；右边"火"是红色的，喜欢风（风助火势）。和今天A2版的《春夜喜雨》正好凑成一对。</details></li>
+        <li>歇后语：老鼠过街——？
+          <details><summary>看答案</summary>人人喊打。比喻害人的人或坏事，大家都痛恨。不过A3版那只"会找零钱"的林鼠，Juni可舍不得打它。</details></li>
+      </ol>
+    </div>
+    <div>
+      <div class="kicker">Monday joke box</div>
+      <div class="joke">
+        <div class="box-label">For the bookworms</div>
+        <p>I asked the librarian if she had any books on paranoia.</p>
+        <p class="punch">She whispered, "They're right behind you."</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">One you can feel</div>
+        <p>I'm reading a horror story in Braille.</p>
+        <p class="punch">Something terrible is about to happen. I can feel it.</p>
+      </div>
+      <div class="exhibit">
+        <div class="box-label">Story corner · what's coming</div>
+        <p>Tomorrow is <b>1 December</b>, so it's a <b>Celebration edition</b>: bigger, happier, with a puzzle pack and a goal card for the last month of the year. And the daily story keeps going all the way to 31 December, with more classics and more of Juni.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" aria-label="This week's line-up">
+    <p class="week-note">Until 31 December: a short story in every edition.</p>
+    <div class="today"><b>Mon · today</b>Comic strip &amp; Juni, Ep. 2</div>
+    <div><b>Tue</b>1 Dec: Celebration edition</div>
+    <div><b>Wed</b>Science quiz &amp; riddles</div>
+    <div><b>Thu</b>Comic &amp; fun facts</div>
+    <div><b>Fri</b>Crossword &amp; logic puzzles</div>
+    <div><b>Sat</b>Weekend classic</div>
+    <div><b>Sun</b>Weekend classic &amp; surprise</div>
+  </section>
+
+  <nav class="archive" aria-label="Past editions">
+    <div class="box-label">往期 · Past editions</div>
+    <ul>
+<!--ARCHIVE-->
+      <li><a href="2026-11-30.html" aria-current="page">Mon 30 Nov 2026</a></li>
+      <li><a href="2026-11-29.html">Sun 29 Nov 2026</a></li>
+      <li><a href="2026-11-28.html">Sat 28 Nov 2026</a></li>
+      <li><a href="2026-11-27.html">Fri 27 Nov 2026</a></li>
+      <li><a href="2026-11-26.html">Thu 26 Nov 2026</a></li>
+      <li><a href="2026-11-25.html">Wed 25 Nov 2026</a></li>
+      <li><a href="2026-11-24.html">Tue 24 Nov 2026</a></li>
+<!--/ARCHIVE-->
+    </ul>
+  </nav>
+
+  <div class="colophon">The Little Lion Daily · Printed with pixels in Singapore · News stories belong to The Straits Times and Lianhe Zaobao</div>
+</article>
+</body>
+</html>
