@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8262e">
+<meta name="apple-mobile-web-app-title" content="小狮日报">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="edition" content="2026-12-01">
+<script>(function(){var me="2026-12-01",busy=0;function c(){if(document.visibilityState!=="visible"||busy)return;busy=1;fetch("../index.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/name="edition" content="([^"]+)"/);if(m&&m[1]>me&&location.pathname.indexOf("/editions/")<0)location.reload();}).catch(function(){}).then(function(){busy=0;});}document.addEventListener("visibilitychange",c);addEventListener("pageshow",c);addEventListener("focus",c);})();</script>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>The Little Lion Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: printed sheets (A1, A2, A3…) stacked; multi-column newsprint inside, one column on phones */
+:root{
+  --paper:#eeebe3;
+  --sheet:#f7f5ef;
+  --ink:#1c1b18;
+  --ink-soft:#4d4a42;
+  --rule:#1c1b18;
+  --hair:#c9c4b6;
+  --spot:#a8262e;
+  --found:#e9d98c;
+  --f-mast:"UnifrakturMaguntia","Old English Text MT",serif;
+  --f-head:"Libre Caslon Display","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --f-zh:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#111214; --sheet:#1b1c1f; --ink:#e7e3d8; --ink-soft:#b2ad9f;
+    --rule:#e7e3d8; --hair:#3d3d40; --spot:#e4706f; --found:#5c5222;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#111214; --sheet:#1b1c1f; --ink:#e7e3d8; --ink-soft:#b2ad9f;
+  --rule:#e7e3d8; --hair:#3d3d40; --spot:#e4706f; --found:#5c5222;
+}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;padding-inline:16px;padding-block:28px 60px}
+.sheet{max-width:1120px;margin:0 auto 36px;background:var(--sheet);padding:28px clamp(16px,4vw,44px) 36px;box-shadow:0 1px 0 var(--hair),0 10px 30px -18px rgba(0,0,0,.35);position:relative}
+.folio{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:18px}
+
+/* Masthead */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.ear{border:1px solid var(--rule);padding:8px 10px;font-family:var(--f-mono);font-size:11.5px;line-height:1.45;text-transform:uppercase;letter-spacing:.05em;max-width:200px}
+.ear.r{justify-self:end;text-align:right}
+.ear b{display:block;font-size:13px;color:var(--spot)}
+.title{text-align:center}
+.title h1{font-family:var(--f-mast);font-weight:400;font-size:clamp(44px,8vw,92px);line-height:.95;margin:0;letter-spacing:.01em}
+.title .zh{font-family:var(--f-zh);font-size:15px;letter-spacing:.5em;margin-top:6px;color:var(--ink-soft)}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);margin-top:14px;padding:6px 0;font-family:var(--f-mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+
+h2,h3{font-family:var(--f-head);font-weight:400;text-wrap:balance;margin:0}
+.kicker{font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--spot);margin-bottom:6px}
+.byline{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 12px}
+p{margin:0 0 .8em;hyphens:auto}
+.dropcap::first-letter{font-family:var(--f-head);float:left;font-size:4.1em;line-height:.8;padding:6px 8px 0 0;color:var(--spot)}
+.rule-sec{border:0;border-top:1px solid var(--rule);margin:26px 0 18px}
+
+/* Pictures */
+.fig{margin:14px 0 16px;break-inside:avoid}
+.fig img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.2) contrast(1.04) sepia(.08);border:1px solid var(--hair)}
+.fig figcaption{font-size:14px;line-height:1.4;color:var(--ink-soft);margin-top:6px;font-style:italic}
+.fig .credit{display:block;font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+
+/* Front page: briefing */
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-bottom:1px solid var(--rule)}
+.story{padding:4px 22px 20px 0}
+.story + .story{padding:4px 0 20px 22px;border-left:1px solid var(--hair)}
+.story h2{font-size:clamp(26px,3vw,34px);line-height:1.08;margin-bottom:10px}
+.story h2.zh{font-family:var(--f-zh);font-weight:700;font-size:clamp(23px,2.6vw,29px);line-height:1.3}
+.story .src{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.story p.why{font-size:16px;color:var(--ink-soft);margin-top:10px}
+.story .zh-body{font-family:var(--f-zh);font-size:16px;line-height:1.8}
+.readlink{display:inline-block;margin-top:6px;font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--rule);padding:7px 12px;letter-spacing:.04em}
+.readlink:hover{background:var(--ink);color:var(--sheet)}
+.readlink:focus-visible,button:focus-visible,.ws td:focus-visible,summary:focus-visible,.archive a:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+
+/* Feature with sidebar */
+.with-side{display:grid;grid-template-columns:2.2fr 1fr;gap:28px;margin-top:22px}
+.feature h2{font-size:clamp(32px,4.4vw,50px);line-height:1.02}
+.deck{font-family:var(--f-body);font-style:italic;font-size:19px;color:var(--ink-soft);margin:10px 0 6px;max-width:60ch}
+.cols{column-count:2;column-gap:26px;column-rule:1px solid var(--hair)}
+.fact{break-inside:avoid;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:6px 0 14px;font-family:var(--f-head);font-size:22px;line-height:1.2;text-align:center}
+.fact small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.side{border-left:1px solid var(--hair);padding-left:24px;display:flex;flex-direction:column;gap:24px}
+.box-label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:10px}
+.quote blockquote{margin:0;font-family:var(--f-head);font-size:27px;line-height:1.18}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+.quote p{font-size:15px;color:var(--ink-soft);margin-top:10px}
+.joke p{font-size:16px}
+.joke .punch{font-style:italic}
+.index ol{list-style:none;margin:0;padding:0;font-size:15px}
+.index li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--hair);padding:5px 0}
+.index li span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+
+/* Chinese corner */
+.zhbox{font-family:var(--f-zh)}
+.zhbox .idiom{font-size:38px;font-weight:700;letter-spacing:.2em;line-height:1.2}
+.zhbox .py{font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.zhbox p{font-size:16px;line-height:1.85}
+
+/* Recipe */
+.recipe{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+.recipe h2{font-size:clamp(30px,4vw,44px);line-height:1.04}
+.recipe .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:8px 0 14px}
+.recipe h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:4px 0 10px}
+.recipe ul,.recipe ol{margin:0 0 14px;padding-left:1.2em;font-size:16px}
+.recipe li{margin-bottom:6px}
+.tip{border:1px solid var(--rule);padding:10px 14px;font-size:15px}
+.tip b{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--spot)}
+
+/* Fun page */
+.puzzles{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.puzzles h2,.riddles h2{font-size:32px;line-height:1.05;margin-bottom:6px}
+.instr{font-size:15px;color:var(--ink-soft);max-width:46ch}
+.ws-wrap{overflow-x:auto}
+.ws{border-collapse:collapse;font-family:var(--f-mono);font-weight:600;user-select:none;margin-top:8px}
+.ws td{width:32px;height:32px;text-align:center;border:1px solid var(--hair);font-size:16px;cursor:pointer;padding:0}
+.ws td.sel{background:var(--ink);color:var(--sheet)}
+.ws td.hit{background:var(--found)}
+.wordlist{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0;font-family:var(--f-mono);font-size:13.5px;max-width:420px}
+.wordlist li.done{text-decoration:line-through;color:var(--ink-soft)}
+.ws-status{font-family:var(--f-mono);font-size:13px;margin-top:8px;color:var(--spot);min-height:1.4em}
+.riddles ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:12px}
+.riddles li{font-size:16.5px}
+.riddles details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot);letter-spacing:.04em;margin-top:2px}
+.riddles details[open] summary{margin-bottom:2px}
+.week-note{grid-column:1/-1;margin:0 0 8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--spot)}
+.week{margin-top:26px;border-top:3px double var(--rule);padding-top:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.week div{padding:4px 10px;border-left:1px solid var(--hair);font-size:14px}
+.week div:first-child{border-left:0}
+.week b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.week .today{background:var(--ink);color:var(--sheet)}
+.archive{margin-top:22px}
+.archive ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.archive a{display:inline-block;font-family:var(--f-mono);font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--hair);padding:6px 10px}
+.archive a:hover{border-color:var(--rule)}
+.archive a[aria-current]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.colophon{text-align:center;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-soft);margin-top:18px;letter-spacing:.05em}
+
+@page{size:A4;margin:12mm}
+@media print{
+  :root,:root[data-theme="dark"]{color-scheme:light;--paper:#fff;--sheet:#fff;--ink:#111;--ink-soft:#444;--rule:#111;--hair:#bbb;--spot:#a8262e;--found:#e9d98c}
+  body{padding:0;font-size:11pt;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:none;margin:0;padding:0;box-shadow:none;break-after:page}
+  .sheet:last-of-type{break-after:auto}
+  .fig,.fact,.book,.tip,.zhbox,.recipe>div,.riddles li,.ws-wrap{break-inside:avoid}
+  .readlink{border:0;padding:0;text-decoration:underline}
+  .readlink::after{content:" " attr(href);font-weight:400;font-size:9pt;word-break:break-all}
+  .ws-status,.archive{display:none}
+  .riddles details>*:not(summary){display:none}
+}
+@media (max-width:860px){
+  .with-side,.puzzles,.recipe{grid-template-columns:1fr}
+  .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:18px}
+  .week{grid-template-columns:repeat(4,1fr);row-gap:10px}
+  .week div:nth-child(5){border-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .mast{grid-template-columns:1fr}
+  .ear{display:none}
+  .brief{grid-template-columns:1fr}
+  .story{padding-right:0}
+  .story + .story{padding-left:0;border-left:0;border-top:1px solid var(--hair);padding-top:16px}
+  .cols{column-count:1}
+  .ws td{width:26px;height:26px;font-size:14px}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .week div:nth-child(odd){border-left:0}
+}
+/* Print keeps the desktop column layout on A4 */
+@media print{
+  .with-side{grid-template-columns:2.2fr 1fr;gap:20px}
+  .side{border-left:1px solid var(--hair);padding-left:16px;border-top:0;padding-top:0}
+  .recipe{grid-template-columns:1fr 1.4fr}
+  .puzzles{grid-template-columns:auto 1fr}
+  .week{grid-template-columns:repeat(7,1fr)}
+  .week div{border-left:1px solid var(--hair)}
+  .week div:first-child{border-left:0}
+  .ear{max-width:150px}
+}
+/* Highlights-style boxes */
+.timeline{font-size:16px;line-height:1.7;border-left:3px solid var(--spot);padding-left:12px}
+.timeline b{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;display:inline-block;min-width:68px}
+.sfx{font-family:var(--f-head);font-size:22px;color:var(--spot);letter-spacing:.04em}
+.weird,.tryit{break-inside:avoid;margin:8px 0 16px;padding:12px 14px;font-size:15.5px}
+.weird{background:var(--found)}
+.weird ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.weird .box-label,.tryit .box-label{margin-bottom:8px}
+.tryit{border:2px dashed var(--rule)}
+.tryit p{margin-bottom:.5em}
+.small{font-size:14px;color:var(--ink-soft)}
+/* Future You */
+.future-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+.future-grid>div{padding:0 18px;border-left:1px solid var(--hair);font-size:15.5px}
+.future-grid>div:first-child{padding-left:0;border-left:0}
+.future-grid>div:last-child{padding-right:0}
+@media (max-width:860px){.future-grid{grid-template-columns:1fr;gap:16px}.future-grid>div{padding:0;border-left:0}}
+@media print{.future-grid{grid-template-columns:repeat(3,1fr)}.future-grid>div{padding:0 12px;border-left:1px solid var(--hair)}.future-grid>div:first-child{padding-left:0;border-left:0}}
+/* Wednesday: quiz + riddles side by side, case-file boxes */
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:start}
+.duo h2{font-size:32px;line-height:1.05;margin-bottom:6px}
+.got{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);margin-left:10px;cursor:pointer}
+.quiz-score{font-family:var(--f-mono);font-size:13.5px;margin-top:14px;color:var(--spot);min-height:1.4em}
+.exhibit{break-inside:avoid;border:1px solid var(--rule);padding:10px 14px;margin:8px 0 14px;font-size:15.5px}
+.exhibit .box-label{color:var(--spot)}
+.exhibit ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.tryit details summary,.exhibit details summary,.future details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot);letter-spacing:.04em}
+.fig.diagram img{aspect-ratio:auto;object-fit:contain;filter:none;background:#fff}
+.fig.tall img{aspect-ratio:auto}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+@media print{.duo{grid-template-columns:1.15fr 1fr}.got,.quiz-score{display:none}.exhibit details>*:not(summary),.tryit details>*:not(summary),.future details>*:not(summary){display:none}}
+/* Daily story */
+.tale h2{font-size:clamp(34px,4.8vw,54px);line-height:1.02}
+.tale-intro{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0 4px;margin:6px 0 18px;font-size:16px;column-count:2;column-gap:26px}
+.tale .cols{column-count:2}
+.tale .end{font-family:var(--f-mono);font-size:12px;color:var(--spot);text-align:center}
+.tale-extras{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px;font-size:15.5px}
+.tale-extras dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.tale-extras dt{font-weight:600}
+.tale-extras dd{margin:0;color:var(--ink-soft)}
+.tale-extras ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+@media (max-width:640px){.tale-intro,.tale .cols{column-count:1}.tale-extras{grid-template-columns:1fr}}
+@media print{.tale-extras{grid-template-columns:1fr 1.3fr}}
+</style>
+<style>
+/* Thursday: comic strip + fun facts */
+.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.comic svg{display:block;width:100%;height:auto;border:2px solid var(--rule);background:var(--sheet);color:var(--ink)}
+.comic .bub{fill:var(--sheet);stroke:currentColor;stroke-width:1.5}
+.comic text{fill:currentColor;font-family:var(--f-body);font-size:12.5px}
+.comic text.sfx-t{font-family:var(--f-head);font-size:22px;fill:var(--spot)}
+.comic text.cap{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em}
+.comic .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.comic .solid{fill:currentColor}
+.comic .stain{fill:#9a6a3a;opacity:.75}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:12px;border-top:2px solid var(--rule)}
+.facts-grid>div{padding:12px 14px;border-left:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:15px}
+.facts-grid>div:nth-child(4n+1){border-left:0;padding-left:0}
+.facts-grid b.n{display:block;font-family:var(--f-head);font-size:30px;line-height:1;color:var(--spot);margin-bottom:4px}
+.poem{font-size:24px;line-height:1.9;letter-spacing:.12em;text-align:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;margin:8px 0 12px}
+.voice{break-inside:avoid;border-left:3px solid var(--spot);padding:6px 0 6px 12px;margin:0 0 14px;font-size:15.5px;font-style:italic}
+.voice b{font-style:normal;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--spot)}
+.count{font-family:var(--f-head);font-size:40px;line-height:1;color:var(--spot);float:left;margin:0 10px 0 0}
+@media (max-width:860px){.comic{grid-template-columns:repeat(2,1fr)}.facts-grid{grid-template-columns:1fr 1fr}.facts-grid>div:nth-child(4n+1){border-left:1px solid var(--hair);padding-left:14px}.facts-grid>div:nth-child(2n+1){border-left:0;padding-left:0}}
+@media (max-width:480px){.comic{grid-template-columns:1fr}.facts-grid{grid-template-columns:1fr}.facts-grid>div{border-left:0!important;padding-left:0!important}}
+@media print{.comic{grid-template-columns:repeat(4,1fr)}.facts-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+<style>
+/* Celebration edition (1st of the month): confetti bands, checklist, goal card */
+.confetti{margin:10px 0 0;line-height:0}
+.confetti svg{display:block;width:100%;height:46px}
+.party{font-family:var(--f-head);font-size:clamp(30px,4.6vw,52px);line-height:1.02;text-align:center;margin:6px 0 4px}
+.party-sub{text-align:center;font-style:italic;color:var(--ink-soft);margin:0 auto 6px;max-width:62ch}
+.celebrate{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:15.5px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--spot);width:16px;height:16px;flex:none}
+.checklist input:checked + span{text-decoration:line-through;color:var(--ink-soft)}
+.check-score{font-family:var(--f-mono);font-size:13px;color:var(--spot);margin-top:10px;min-height:1.4em}
+.goalcard{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;padding:14px 16px;margin:6px 4px 18px}
+.goalcard h3{font-family:var(--f-head);font-size:26px;line-height:1.1;margin-bottom:8px}
+.goalcard label{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+.goalcard input{display:block;width:100%;border:0;border-bottom:1px dotted var(--ink-soft);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:4px 0}
+.goalcard input:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+.hist ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.hist details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot);letter-spacing:.04em}
+.parade{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--rule);margin-top:10px}
+.parade>div{padding:10px 14px;border-left:1px solid var(--hair);font-size:15px}
+.parade>div:first-child{border-left:0;padding-left:0}
+.parade .punch{font-style:italic}
+.logic{border:1px solid var(--rule);padding:12px 14px;font-size:15.5px;break-inside:avoid}
+.logic ol{margin:0 0 8px;padding-left:1.3em}
+.logic table{border-collapse:collapse;font-family:var(--f-mono);font-size:12.5px;margin:6px 0 10px}
+.logic th,.logic td{border:1px solid var(--hair);padding:3px 7px;text-align:center}
+.logic details summary{cursor:pointer;font-family:var(--f-mono);font-size:12.5px;color:var(--spot)}
+@media (max-width:860px){.celebrate{grid-template-columns:1fr}.parade{grid-template-columns:1fr 1fr}.parade>div:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:480px){.parade{grid-template-columns:1fr}.parade>div{border-left:0;padding-left:0}}
+@media print{.celebrate{grid-template-columns:1fr 1fr}.parade{grid-template-columns:repeat(4,1fr)}.check-score{display:none}.hist details>*:not(summary),.logic details>*:not(summary){display:none}}
+</style>
+
+
+<!-- ==================== PAGE A1 ==================== -->
+<article class="sheet" aria-label="Front page">
+  <div class="folio"><span>Vol. I · No. 8</span><span>Page A1</span><span>Singapore edition · Celebration edition</span></div>
+
+  <header class="mast">
+    <div class="ear"><b>Read time</b>15 minutes, plus 2 news links and a 12-minute story</div>
+    <div class="title">
+      <h1>The Little Lion Daily</h1>
+      <div class="zh">小狮日报</div>
+    </div>
+    <div class="ear r"><b>Celebration edition</b>Hello, December! Puzzle pack, goal card &amp; a history quiz inside</div>
+  </header>
+  <div class="dateline">
+    <span>Tuesday, 1 December 2026</span>
+    <span>星期二 · 十二月一日</span>
+    <span>Price: free for curious minds</span>
+  </div>
+  <div class="confetti"><svg viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><rect x="145" y="50" width="7" height="5" fill="#e0a526" transform="rotate(160 145 50)"/><path d="M89 11 q4 -6 8 0 t8 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><path d="M624 9 q4 -6 7 0 t7 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><path d="M954 20 q4 -6 8 0 t8 0" fill="none" stroke="#d9667a" stroke-width="2.2" stroke-linecap="round"/><circle cx="396" cy="26" r="3.0" fill="#d9667a"/><rect x="550" y="5" width="12" height="3" fill="#8a5cc2" transform="rotate(76 550 5)"/><circle cx="401" cy="20" r="2.3" fill="#2f8f7d"/><circle cx="957" cy="34" r="2.8" fill="#2f8f7d"/><rect x="183" y="29" width="8" height="4" fill="#8a5cc2" transform="rotate(42 183 29)"/><path d="M814 32 q3 -6 6 0 t6 0" fill="none" stroke="#d9667a" stroke-width="2.2" stroke-linecap="round"/><rect x="465" y="6" width="11" height="4" fill="#2f8f7d" transform="rotate(172 465 6)"/><circle cx="971" cy="42" r="3.1" fill="#8a5cc2"/><circle cx="334" cy="20" r="2.9" fill="#3a64b0"/><path d="M257 32 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><rect x="240" y="9" width="9" height="3" fill="#d9667a" transform="rotate(35 240 9)"/><path d="M745 36 q3 -6 6 0 t6 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><circle cx="338" cy="27" r="3.5" fill="#d9667a"/><path d="M142 47 q3 -6 5 0 t5 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><rect x="69" y="28" width="10" height="4" fill="#a8262e" transform="rotate(96 69 28)"/><rect x="532" y="27" width="7" height="5" fill="#3a64b0" transform="rotate(121 532 27)"/><path d="M837 47 q3 -6 6 0 t6 0" fill="none" stroke="#2f8f7d" stroke-width="2.2" stroke-linecap="round"/><rect x="84" y="22" width="9" height="4" fill="#a8262e" transform="rotate(64 84 22)"/><circle cx="149" cy="44" r="3.6" fill="#2f8f7d"/><path d="M848 39 q4 -6 8 0 t8 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><path d="M542 20 q4 -6 9 0 t9 0" fill="none" stroke="#2f8f7d" stroke-width="2.2" stroke-linecap="round"/><rect x="384" y="50" width="10" height="4" fill="#3a64b0" transform="rotate(84 384 50)"/><rect x="428" y="34" width="7" height="3" fill="#a8262e" transform="rotate(88 428 34)"/><rect x="682" y="30" width="11" height="4" fill="#d9667a" transform="rotate(75 682 30)"/><rect x="897" y="32" width="12" height="4" fill="#8a5cc2" transform="rotate(167 897 32)"/><rect x="113" y="9" width="10" height="4" fill="#d9667a" transform="rotate(91 113 9)"/><path d="M196 30 q4 -6 7 0 t7 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><path d="M364 38 q3 -6 6 0 t6 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><rect x="607" y="46" width="11" height="4" fill="#a8262e" transform="rotate(128 607 46)"/><rect x="76" y="19" width="10" height="5" fill="#2f8f7d" transform="rotate(108 76 19)"/><rect x="651" y="41" width="10" height="5" fill="#2f8f7d" transform="rotate(155 651 41)"/><rect x="299" y="33" width="7" height="4" fill="#a8262e" transform="rotate(24 299 33)"/><circle cx="589" cy="46" r="3.0" fill="#d9667a"/><rect x="389" y="5" width="7" height="4" fill="#2f8f7d" transform="rotate(108 389 5)"/><rect x="150" y="48" width="10" height="3" fill="#d9667a" transform="rotate(123 150 48)"/><rect x="558" y="33" width="11" height="3" fill="#3a64b0" transform="rotate(93 558 33)"/><circle cx="844" cy="43" r="2.6" fill="#2f8f7d"/><circle cx="622" cy="25" r="3.5" fill="#3a64b0"/><path d="M982 51 q3 -6 7 0 t7 0" fill="none" stroke="#3a64b0" stroke-width="2.2" stroke-linecap="round"/><path d="M637 51 q3 -6 7 0 t7 0" fill="none" stroke="#8a5cc2" stroke-width="2.2" stroke-linecap="round"/><path d="M606 19 q3 -6 6 0 t6 0" fill="none" stroke="#8a5cc2" stroke-width="2.2" stroke-linecap="round"/><circle cx="870" cy="13" r="3.5" fill="#d9667a"/><rect x="122" y="50" width="10" height="5" fill="#e0a526" transform="rotate(61 122 50)"/><path d="M910 18 q3 -6 7 0 t7 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><path d="M594 26 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><path d="M140 39 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><circle cx="951" cy="51" r="3.7" fill="#3a64b0"/><rect x="193" y="44" width="7" height="4" fill="#8a5cc2" transform="rotate(111 193 44)"/><path d="M891 39 q4 -6 9 0 t9 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><path d="M747 40 q4 -6 8 0 t8 0" fill="none" stroke="#3a64b0" stroke-width="2.2" stroke-linecap="round"/><circle cx="662" cy="16" r="3.0" fill="#2f8f7d"/><rect x="164" y="27" width="6" height="3" fill="#a8262e" transform="rotate(65 164 27)"/><path d="M261 44 q3 -6 5 0 t5 0" fill="none" stroke="#3a64b0" stroke-width="2.2" stroke-linecap="round"/><rect x="525" y="13" width="7" height="3" fill="#3a64b0" transform="rotate(149 525 13)"/><path d="M213 31 q4 -6 8 0 t8 0" fill="none" stroke="#3a64b0" stroke-width="2.2" stroke-linecap="round"/><circle cx="110" cy="23" r="3.7" fill="#2f8f7d"/><rect x="874" y="35" width="10" height="4" fill="#8a5cc2" transform="rotate(168 874 35)"/><path d="M233 32 q3 -6 6 0 t6 0" fill="none" stroke="#2f8f7d" stroke-width="2.2" stroke-linecap="round"/><rect x="704" y="36" width="11" height="5" fill="#d9667a" transform="rotate(44 704 36)"/><rect x="442" y="23" width="8" height="3" fill="#8a5cc2" transform="rotate(142 442 23)"/><circle cx="887" cy="6" r="2.5" fill="#e0a526"/><path d="M947 23 q3 -6 5 0 t5 0" fill="none" stroke="#2f8f7d" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="27" width="9" height="4" fill="#d9667a" transform="rotate(87 13 27)"/><rect x="731" y="11" width="8" height="4" fill="#a8262e" transform="rotate(86 731 11)"/><circle cx="770" cy="40" r="3.9" fill="#2f8f7d"/><circle cx="717" cy="33" r="3.6" fill="#3a64b0"/></svg></div>
+
+  <!-- Today's news: links only -->
+  <section class="brief" aria-label="Today's news">
+    <div class="story">
+      <div class="kicker">Today's news · Singapore &amp; the world economy</div>
+      <h2>Singapore to vigorously contest US tariff hike, PM Wong rejects Washington's claims as 'misguided and wrong'</h2>
+      <div class="src">CNA · Singapore · 30 Nov 2026</div>
+      <p class="why">Why read it: A tariff is a tax charged on goods when they cross a border into another country. Last week the US proposed new tariffs on 14 economies, including Singapore. According to the summary, PM Wong says Singapore must understand and adjust to "a new trade reality", and he pledges support for businesses and workers. As you read, ask: Singapore is small and trades a lot, so why would a tax collected in America matter to jobs here?</p>
+      <a class="readlink" href="https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371" target="_blank" rel="noopener">Read on CNA →</a>
+    </div>
+    <div class="story">
+      <div class="kicker">今日中文新闻 · 联合早报【红蚂蚁】</div>
+      <h2 class="zh">【红蚂蚁】你的人生进度 跟的是谁的时间表？</h2>
+      <div class="src">联合早报 · 新加坡 · 2026年11月30日</div>
+      <p class="zh-body why">为什么值得读：【红蚂蚁】是早报写给年轻人的栏目。从标题看，这篇谈的是"人生进度"：几岁该毕业、该工作、该做什么……这些"时间表"到底是谁定的？摘要用一个问题开场：如果中了130万元彩票，你还会每天照常上班吗？今天是12月1日，一年只剩最后一页日历（A1版专题正好讲日历的来历）。读的时候想一想：你给自己定的目标，是自己真正想要的，还是为了跟上别人的进度？</p>
+      <a class="readlink" href="https://www.zaobao.com.sg/news/singapore/story20261130-10079981" target="_blank" rel="noopener">在联合早报阅读 →</a>
+    </div>
+  </section>
+
+  <div class="with-side">
+    <section class="feature">
+      <div class="kicker">History mystery · Five fixes · 6 min read + a party trick</div>
+      <h2>December means "ten". So why is it the twelfth month?</h2>
+      <p class="deck">Your calendar has been fibbing to you your whole life. Behind the lie: a ten-month year, a 445-day year, a pope who deleted ten days, and a country that went to bed on the 2nd and woke up on the 14th.</p>
+      <div class="byline">By the Little Lion time desk</div>
+      <div class="cols">
+        <p class="dropcap">Look closely at the word. DECEM-ber. In Latin, <i>decem</i> means ten. It's the same root as <b>dec</b>imal, <b>dec</b>ade and <b>dec</b>athlon (ten events). And it isn't alone. SEPTember sounds like <i>septem</i>, seven. OCTober is <i>octo</i>, eight, as in octopus. NOVember is <i>novem</i>, nine.</p>
+        <p>So the last four months of the year are all numbered wrong, every one of them off by two. Somebody, somewhere, messed up. Let's open the case file.</p>
+
+        <p class="timeline"><b>Fix 1</b> <b>The year with a hole in it</b></p>
+        <p>According to Roman tradition, the very first calendar of Rome, credited to the city's legendary founder Romulus, had just <b>ten months</b>, about 304 days. The year began in <b>March</b>. Count from there: March, April, May, June, then the fifth, sixth, seventh, eighth, ninth and tenth months. The tenth was December. The names made perfect sense.</p>
+        <p>And the rest of winter? It simply had no months. The farmers weren't planting, so nobody bothered to count the days. Imagine a school calendar where the holidays just aren't on it.</p>
+
+        <p class="timeline"><b>Fix 2</b> <b>Two new months shove everyone along</b></p>
+        <p>The legend says the next king, Numa, filled the gap with two new months: January and February. Later, from 153 BC, Rome's top officials, the consuls, started their year in office on <b>1 January</b>, and the new year began to be counted from then. Now September was the ninth month and December the twelfth. Nobody renamed them. The numbers were stuck, like a nickname that outlives its reason.</p>
+        <p>The Roman calendar was also messy. To keep it in step with the seasons, an extra month had to be squeezed in now and then, and the officials in charge sometimes added it, or didn't, to stretch or shorten the year of a politician they liked or loathed.</p>
+
+        <p class="timeline"><b>Fix 3</b> <b>The longest year ever</b></p>
+        <p>By the time of <b>Julius Caesar</b>, the calendar had drifted so far that the months no longer matched the seasons. With advice from an astronomer, Sosigenes of Alexandria, Caesar launched a new system from 45 BC: <b>365 days</b> a year, with an extra <b>leap day</b> every fourth year.</p>
+        <p>First, though, he had to drag the calendar back into line. So the year 46 BC was stretched to <b>445 days</b>. Romans later called it the "year of confusion". The month Quintilis ("fifth") was renamed July in Caesar's honour, and later Sextilis ("sixth") became August, after the emperor Augustus. That's two more number-months gone.</p>
+
+        <div class="fact">445 days<small>The length of the year 46 BC, as Julius Caesar fixed the calendar: the longest year in history</small></div>
+
+        <figure class="fig">
+          <img src="../img/fasti-antiates.jpg" alt="A large fragment of painted plaster covered in columns of red and black Latin letters, displayed in a museum" width="960" height="715" loading="lazy">
+          <figcaption>The Fasti Antiates, a Roman calendar painted on plaster from before Caesar's reform, now in a museum in Rome. Each column is a month; it even has room for the extra month the officials squeezed in.<span class="credit">Photo: Juliana Bastos Marques / Wikimedia Commons, CC BY-SA 3.0</span></figcaption>
+        </figure>
+
+        <p class="timeline"><b>Fix 4</b> <b>The 11-minute leak</b></p>
+        <p>Caesar's year was 365¼ days long. The real solar year, from one spring to the next, is about <b>365.2422</b> days. The difference is only about 11 minutes a year. Who cares?</p>
+        <p>Give it centuries. Eleven minutes a year adds up to a whole day roughly every 128 years. By the 1500s, the calendar was about ten days out, and the church was worried because the date of Easter depends on the spring equinox.</p>
+        <p>So in 1582, <b>Pope Gregory XIII</b> did something bold. He deleted ten days. In Rome and several Catholic countries, <b>Thursday 4 October 1582</b> was followed by <b>Friday 15 October</b>. Notice that the days of the week kept going in order; only the numbers jumped.</p>
+        <p>He also patched the leak with a new rule. A year divisible by 4 is a leap year, <i>except</i> century years, which only count if they divide by 400. So 1900 was not a leap year, 2000 was, and 2100 won't be. This is the <b>Gregorian calendar</b>, the one on your phone.</p>
+
+        <p class="timeline"><b>Fix 5</b> <b>The world catches up (slowly)</b></p>
+        <p>Not everyone wanted the pope's calendar. Britain and its colonies waited until 1752, by which time they were 11 days out: <b>Wednesday 2 September 1752</b> was followed by <b>Thursday 14 September</b>. Russia only switched in 1918, which is why its "October Revolution" of 1917 is remembered on 7 November. Greece, in 1923, was the last country in Europe to change.</p>
+
+        <div class="exhibit">
+          <div class="box-label">Myth vs fact · "Give us our eleven days!"</div>
+          <p><b>Myth:</b> When Britain deleted 11 days in 1752, angry crowds rioted, believing their lives had been shortened.</p>
+          <p><b>Fact:</b> Historians have found little real evidence of any riots. The famous slogan comes from a <i>picture</i>: William Hogarth's 1755 artwork mocking a rowdy election dinner, in which a placard reading "Give us our Eleven Days" lies on the floor. A joke in a cartoon slowly turned into "history". Lesson for detectives: always ask where a story first came from.</p>
+          <figure class="fig diagram">
+            <img src="../img/hogarth-election-entertainment.jpg" alt="A crowded 18th-century engraving of a chaotic election banquet, with people eating, drinking and brawling around a long table" width="960" height="752" loading="lazy">
+            <figcaption>Hogarth's <i>An Election Entertainment</i> (print, 1755). Hunt for the "Eleven Days" placard on the floor, near the bottom right.<span class="credit">Image: William Hogarth / National Gallery of Art via Wikimedia Commons, CC0</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="weird">
+          <div class="box-label">Weird but true · Calendar edition</div>
+          <ul>
+            <li><b>Sweden had a 30 February.</b> It tried to switch calendars gradually, got muddled, gave up, and in 1712 added an extra day to February to get back to the old system.</li>
+            <li><b>Singapore lives on three calendars at once.</b> Schools and offices use the Gregorian calendar, Chinese New Year follows the Chinese lunisolar calendar (农历), so it lands between 21 January and 20 February, and Hari Raya follows the Islamic calendar, which is about 11 days shorter, so it moves earlier every year.</li>
+            <li><b>Ours still isn't perfect.</b> Even the Gregorian calendar drifts, by about one day every 3,000 years or so. Not your problem. Probably.</li>
+          </ul>
+        </div>
+
+        <div class="tryit">
+          <div class="box-label">Try this · The doomsday party trick (5 minutes)</div>
+          <p>The mathematician John Conway found that certain easy dates <b>always</b> fall on the same weekday as each other in any given year: <b>4/4, 6/6, 8/8, 10/10, 12/12</b>, plus <b>9/5 and 5/9</b>, <b>11/7 and 7/11</b> ("I work 9 to 5 at the 7-Eleven"), and the last day of February. He called that weekday the year's "doomsday".</p>
+          <p>In 2026, every one of them is a <b>Saturday</b>. So Christmas? 12 December is a Saturday, so 19 and 26 December are too, and the 25th is a <b>Friday</b>. Now try: what day is National Day, 9 August 2026? And your own birthday?</p>
+          <details><summary>Check National Day</summary><p class="small">8 August (8/8) is a Saturday, so 9 August 2026 is a <b>Sunday</b>. Practise on three family birthdays and you'll be able to answer in your head in seconds. For 2027, the doomsday moves on one day, to Sunday.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="quote">
+        <div class="box-label">Quote of the day</div>
+        <blockquote>"It is not that we have a short time to live, but that we waste a lot of it."</blockquote>
+        <cite>Seneca · On the Shortness of Life, about AD 49 (translated)</cite>
+        <p>Seneca was a Roman thinker who lived about a century after Caesar's calendar reform. On the first day of the year's last month, it's a good nudge: 31 days is plenty, if you use them. Try the goal card on A2.</p>
+      </section>
+      <div class="joke">
+        <div class="box-label">Today's laugh</div>
+        <p>What does December have that no other month has?</p>
+        <p class="punch">The letter D. (Check. We'll wait.)</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">And another</div>
+        <p>Why did Julius Caesar buy a box of crayons?</p>
+        <p class="punch">He wanted to Mark Antony.</p>
+      </div>
+      <nav class="index" aria-label="Inside this edition">
+        <div class="box-label">Inside</div>
+        <ol>
+          <li><span>Today's news (2 links)</span><span>A1</span></li>
+          <li><span>Why December means "ten"</span><span>A1</span></li>
+          <li><span>The December Dozen challenge</span><span>A2</span></li>
+          <li><span>Goal card for December</span><span>A2</span></li>
+          <li><span>Quiz: this month in history</span><span>A2</span></li>
+          <li><span>成语角 · 善始善终</span><span>A2</span></li>
+          <li><span>Recipe: ondeh-ondeh</span><span>A3</span></li>
+          <li><span>Puzzle pack &amp; joke parade</span><span>A3</span></li>
+          <li><span>Daily story: The Jumping Frog</span><span>A4</span></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</article>
+
+<!-- ==================== PAGE A2 ==================== -->
+<article class="sheet" aria-label="Page A2 celebration">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A2 · Celebration</span><span>Tuesday, 1 December 2026</span></div>
+
+  <div class="kicker" style="text-align:center">Celebration edition · the last page of 2026</div>
+  <h2 class="party">Hello, December! 31 days, one fresh start</h2>
+  <p class="party-sub">It's the final month of the year: school's out, the "winter" rain is here, and there's still time to finish 2026 strong. Here's a challenge, a card, and a quiz to start it right.</p>
+  <div class="confetti"><svg viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><rect x="749" y="33" width="9" height="4" fill="#2f8f7d" transform="rotate(82 749 33)"/><rect x="96" y="44" width="11" height="4" fill="#a8262e" transform="rotate(170 96 44)"/><circle cx="112" cy="4" r="2.9" fill="#2f8f7d"/><rect x="565" y="12" width="10" height="4" fill="#8a5cc2" transform="rotate(90 565 12)"/><rect x="761" y="46" width="11" height="4" fill="#2f8f7d" transform="rotate(85 761 46)"/><rect x="851" y="17" width="9" height="4" fill="#d9667a" transform="rotate(143 851 17)"/><rect x="416" y="8" width="7" height="4" fill="#d9667a" transform="rotate(95 416 8)"/><path d="M778 5 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><rect x="556" y="36" width="9" height="5" fill="#3a64b0" transform="rotate(72 556 36)"/><circle cx="723" cy="33" r="3.2" fill="#d9667a"/><path d="M653 22 q4 -6 9 0 t9 0" fill="none" stroke="#8a5cc2" stroke-width="2.2" stroke-linecap="round"/><circle cx="425" cy="8" r="2.4" fill="#8a5cc2"/><rect x="168" y="13" width="9" height="5" fill="#3a64b0" transform="rotate(11 168 13)"/><rect x="545" y="52" width="7" height="5" fill="#d9667a" transform="rotate(147 545 52)"/><circle cx="629" cy="50" r="2.8" fill="#e0a526"/><circle cx="277" cy="9" r="3.3" fill="#3a64b0"/><circle cx="879" cy="27" r="2.6" fill="#8a5cc2"/><rect x="957" y="42" width="9" height="4" fill="#8a5cc2" transform="rotate(75 957 42)"/><path d="M5 48 q3 -6 6 0 t6 0" fill="none" stroke="#2f8f7d" stroke-width="2.2" stroke-linecap="round"/><rect x="170" y="24" width="6" height="3" fill="#a8262e" transform="rotate(92 170 24)"/><rect x="673" y="32" width="8" height="5" fill="#8a5cc2" transform="rotate(136 673 32)"/><circle cx="897" cy="37" r="3.4" fill="#a8262e"/><rect x="767" y="31" width="7" height="3" fill="#e0a526" transform="rotate(40 767 31)"/><circle cx="801" cy="25" r="3.9" fill="#d9667a"/><path d="M770 33 q3 -6 6 0 t6 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><circle cx="417" cy="42" r="3.7" fill="#e0a526"/><rect x="385" y="51" width="6" height="4" fill="#8a5cc2" transform="rotate(153 385 51)"/><rect x="958" y="34" width="12" height="3" fill="#3a64b0" transform="rotate(120 958 34)"/><path d="M48 50 q3 -6 7 0 t7 0" fill="none" stroke="#a8262e" stroke-width="2.2" stroke-linecap="round"/><path d="M291 9 q3 -6 7 0 t7 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><path d="M193 35 q3 -6 5 0 t5 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><rect x="761" y="45" width="10" height="3" fill="#2f8f7d" transform="rotate(168 761 45)"/><rect x="945" y="4" width="9" height="4" fill="#e0a526" transform="rotate(126 945 4)"/><rect x="144" y="42" width="8" height="3" fill="#d9667a" transform="rotate(36 144 42)"/><circle cx="71" cy="45" r="2.8" fill="#3a64b0"/><rect x="939" y="45" width="9" height="3" fill="#e0a526" transform="rotate(36 939 45)"/><circle cx="300" cy="29" r="2.4" fill="#e0a526"/><rect x="758" y="6" width="12" height="4" fill="#e0a526" transform="rotate(53 758 6)"/><rect x="140" y="25" width="6" height="4" fill="#3a64b0" transform="rotate(144 140 25)"/><rect x="155" y="36" width="10" height="4" fill="#3a64b0" transform="rotate(108 155 36)"/><circle cx="153" cy="23" r="3.8" fill="#d9667a"/><rect x="285" y="6" width="7" height="4" fill="#3a64b0" transform="rotate(20 285 6)"/><circle cx="271" cy="43" r="3.0" fill="#d9667a"/><rect x="600" y="46" width="8" height="3" fill="#2f8f7d" transform="rotate(113 600 46)"/><rect x="878" y="8" width="7" height="3" fill="#e0a526" transform="rotate(104 878 8)"/><circle cx="259" cy="31" r="2.8" fill="#d9667a"/><circle cx="77" cy="9" r="3.5" fill="#2f8f7d"/><circle cx="397" cy="4" r="2.2" fill="#2f8f7d"/><rect x="404" y="6" width="7" height="5" fill="#8a5cc2" transform="rotate(146 404 6)"/><rect x="622" y="34" width="6" height="4" fill="#e0a526" transform="rotate(32 622 34)"/><path d="M452 32 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><circle cx="856" cy="19" r="2.5" fill="#e0a526"/><circle cx="75" cy="31" r="3.5" fill="#a8262e"/><path d="M215 43 q4 -6 9 0 t9 0" fill="none" stroke="#d9667a" stroke-width="2.2" stroke-linecap="round"/><circle cx="396" cy="15" r="3.5" fill="#d9667a"/><path d="M417 36 q4 -6 8 0 t8 0" fill="none" stroke="#e0a526" stroke-width="2.2" stroke-linecap="round"/><rect x="283" y="22" width="7" height="5" fill="#a8262e" transform="rotate(132 283 22)"/><path d="M480 49 q3 -6 6 0 t6 0" fill="none" stroke="#d9667a" stroke-width="2.2" stroke-linecap="round"/><circle cx="944" cy="12" r="2.8" fill="#3a64b0"/><circle cx="99" cy="11" r="2.5" fill="#2f8f7d"/></svg></div>
+
+  <div class="celebrate">
+    <section aria-label="Monthly challenge">
+      <div class="box-label">Monthly challenge · The December Dozen</div>
+      <p class="small" style="margin-bottom:10px">Twelve small missions for the twelfth month. Tick them off as you go (your ticks are saved on this device). Can you do all twelve by 31 December?</p>
+      <ul class="checklist" id="dozen">
+        <li><label><input type="checkbox"><span>Learn the doomsday trick (A1) and use it to amaze someone.</span></label></li>
+        <li><label><input type="checkbox"><span>Cook something from a recipe, start to finish. The ondeh-ondeh on A3 counts.</span></label></li>
+        <li><label><input type="checkbox"><span>Write a proper thank-you note to someone who helped you this year: a teacher, a coach, the canteen auntie.</span></label></li>
+        <li><label><input type="checkbox"><span>Explore one corner of Singapore you've never visited: a park connector, a heritage trail, a new hawker centre.</span></label></li>
+        <li><label><input type="checkbox"><span>Read every daily story this month. (Today's is a tall tale about a betting man and his frog.)</span></label></li>
+        <li><label><input type="checkbox"><span>Learn to say "thank you" in a language you don't speak yet.</span></label></li>
+        <li><label><input type="checkbox"><span>Wake up early once and watch the sun rise.</span></label></li>
+        <li><label><input type="checkbox"><span>Give away five things you no longer use, in good condition.</span></label></li>
+        <li><label><input type="checkbox"><span>Teach an older relative one thing on their phone, patiently.</span></label></li>
+        <li><label><input type="checkbox"><span>Move for at least 20 minutes on 20 different days.</span></label></li>
+        <li><label><input type="checkbox"><span>Have one phone-free evening and do something with your hands instead.</span></label></li>
+        <li><label><input type="checkbox"><span>On 31 December, write your "Best of 2026" list: ten moments worth keeping.</span></label></li>
+      </ul>
+      <div class="check-score" id="dozen-score" aria-live="polite"></div>
+    </section>
+
+    <section aria-label="Goal card">
+      <div class="goalcard">
+        <div class="box-label">Goal card · fill it in, screenshot it, stick it up</div>
+        <h3>My December, on one card</h3>
+        <label for="g1">One thing I will finish</label><input id="g1" data-goal="finish" placeholder="e.g. the jigsaw I started in June">
+        <label for="g2">One thing I will learn</label><input id="g2" data-goal="learn" placeholder="e.g. 20 new Chinese characters">
+        <label for="g3">One person I will thank</label><input id="g3" data-goal="thank" placeholder="e.g. my Sec 2 form teacher">
+        <label for="g4">One habit I will stop (or start)</label><input id="g4" data-goal="habit" placeholder="e.g. no phone in bed">
+        <label for="g5">My reward when it's done</label><input id="g5" data-goal="reward" placeholder="e.g. Milo dinosaur at the kopitiam">
+        <p class="small" style="margin-top:12px">Tip: the best goals are small and checkable. "Read more" is a wish. "Read 15 minutes before bed for 20 nights" is a goal.</p>
+      </div>
+
+      <div class="hist">
+        <div class="box-label">Quiz · This month in history (8 questions)</div>
+        <ol>
+          <li>1 December 1955, Montgomery, Alabama: a Black woman refused to give up her bus seat to a white passenger and was arrested. Who was she?
+            <details><summary>Answer</summary>Rosa Parks. Her arrest sparked a year-long bus boycott, a turning point in the American civil rights movement.</details></li>
+          <li>3 December 1959: Singapore introduced three national symbols at once. Name them.
+            <details><summary>Answer</summary>The state flag, the state crest, and the anthem <i>Majulah Singapura</i>, composed by Zubir Said.</details></li>
+          <li>3 December 1967, Cape Town: surgeon Christiaan Barnard performed the world's first human transplant of which organ?
+            <details><summary>Answer</summary>The heart.</details></li>
+          <li>Early on 8 December 1941, people in Singapore were woken by something that had never happened here before. What?
+            <details><summary>Answer</summary>The first Japanese air raid on Singapore, hours after Japan's landings in Kota Bharu and around the same time as its attack on Pearl Harbor (still 7 December in Hawaii).</details></li>
+          <li>Why are the Nobel Prizes always handed out on 10 December?
+            <details><summary>Answer</summary>It's the anniversary of the death of Alfred Nobel, the inventor of dynamite, who left his fortune to fund the prizes. He died on 10 December 1896.</details></li>
+          <li>14 December 1911: Roald Amundsen's Norwegian team became the first people to reach where?
+            <details><summary>Answer</summary>The South Pole, about five weeks before Robert Falcon Scott's British team.</details></li>
+          <li>17 December 1903: the Wright brothers' first powered aeroplane flight. Did it last 12 seconds, 12 minutes, or an hour?
+            <details><summary>Answer</summary>About 12 seconds. Shorter than the walk from your classroom to the canteen, and it changed the world.</details></li>
+          <li>24 December 1968: the Apollo 8 astronauts, the first humans to orbit the Moon, photographed something now famous. What is the photo called?
+            <details><summary>Answer</summary><i>Earthrise</i>: our blue planet rising over the grey lunar horizon.</details></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <hr class="rule-sec">
+
+  <section class="zhbox" aria-label="成语角">
+    <div class="with-side" style="margin-top:0">
+      <div>
+        <div class="box-label">成语角 · 十二月特别篇</div>
+        <div class="idiom">善始善终</div>
+        <div class="py">shàn shǐ shàn zhōng</div>
+        <p><b>出处：</b>《庄子·大宗师》："善夭善老，善始善终，人犹效之。"意思是：能好好对待年少和年老、开始和结束的人，大家都愿意学习他。</p>
+        <p><b>意思：</b>做事从开头到结尾都做得好，有好的开始，也有好的结束。</p>
+        <p><b>近义词：</b>有始有终、全始全终 · <b>反义词：</b>虎头蛇尾、有始无终</p>
+        <p><b>例句：</b>十二月是一年的最后一个月。年初定下的计划，就算只完成了一半，也要善始善终，把剩下的好好做完。</p>
+        <p><b>再送一句：</b>《战国策》里有一句话："行百里者半于九十。"走一百里路的人，走了九十里才算走了一半。意思是：最后一段路最难走，越接近终点越不能松懈。这和A2版的"十二月挑战"正好是一个道理。</p>
+      </div>
+      <aside class="side">
+        <div>
+          <div class="box-label">小考考</div>
+          <p>填一个成语：他做事总是________，一月时计划满满，到了十二月，一样也没完成。</p>
+          <details><summary>看答案</summary><p>虎头蛇尾。开头像老虎的头那么大，结尾像蛇的尾巴那么细，比喻做事有始无终。</p></details>
+        </div>
+        <div>
+          <div class="box-label">想一想</div>
+          <p>December（十二月）的名字原本是"第十个月"（见A1版）。如果让你给十二月重新起个中文名字，你会叫它什么？为什么？</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== PAGE A3 ==================== -->
+<article class="sheet" aria-label="Page A3 kitchen and puzzles">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A3 · Kitchen &amp; puzzle pack</span><span>Tuesday, 1 December 2026</span></div>
+
+  <section class="recipe" aria-label="Recipe">
+    <div>
+      <div class="kicker">Tuesday recipe · a celebration kueh</div>
+      <h2>Ondeh-ondeh: the snack that explodes (deliciously)</h2>
+      <div class="meta"><span>Makes about 20</span><span>40 minutes</span><span>Needs an adult for the boiling water</span></div>
+      <figure class="fig">
+        <img src="../img/ondeh-ondeh.jpg" alt="A plate of small green balls rolled in white grated coconut" width="960" height="540" loading="lazy">
+        <figcaption>Green on the outside, molten gula melaka on the inside. In Indonesia a close cousin is called klepon.<span class="credit">Photo: ProjectManhattan / Wikimedia Commons, CC BY-SA 3.0</span></figcaption>
+      </figure>
+      <div class="tip"><b>Why they float</b><br>Raw dough balls sink. As they cook, the starch in the rice flour swells and turns glossy, and the balls rise to the top. That's your built-in timer: when they float, give them one more minute, then scoop.</div>
+    </div>
+    <div>
+      <h3>You need</h3>
+      <ul>
+        <li><b>150 g glutinous rice flour</b> (not ordinary rice flour; the packet often says "glutinous" or "sweet rice")</li>
+        <li><b>About 130 ml pandan juice</b>: blend 8 to 10 pandan leaves with the water and squeeze through a sieve. Short cut: water plus a few drops of pandan paste.</li>
+        <li><b>A pinch of salt</b> for the dough, and <b>¼ tsp</b> for the coconut</li>
+        <li><b>70 g gula melaka</b> (palm sugar), chopped very finely</li>
+        <li><b>100 g fresh grated white coconut</b> (the skinless kind from the wet market)</li>
+      </ul>
+      <h3>Method</h3>
+      <ol>
+        <li><b>Prep the snow.</b> Mix the coconut with ¼ tsp salt and steam it for about 5 minutes. This helps it keep a little longer. Spread it on a plate to cool.</li>
+        <li><b>Make the dough.</b> Mix the flour and a pinch of salt in a bowl. Add the pandan juice a little at a time, kneading, until you have a smooth dough like plasticine that doesn't stick to your hands. Too dry and cracking? A teaspoon more juice. Too sticky? A little more flour.</li>
+        <li><b>Hide the treasure.</b> Pinch off a piece the size of a big marble. Flatten it into a small cup in your palm, drop in about half a teaspoon of gula melaka, and pinch it shut. Roll it smooth. Any crack will leak, so seal well.</li>
+        <li><b>Boil.</b> With an adult, bring a pot of water to the boil. Lower the balls in with a spoon, a few at a time. When they float, count to 60, then lift them out with a slotted spoon.</li>
+        <li><b>Roll in the coconut</b> while still warm. Done.</li>
+      </ol>
+      <div class="tip"><b>Warning: the pop</b><br>The sugar inside melts into hot syrup. Let them cool for a few minutes, then eat each one <i>whole</i>, mouth closed. Bite one in half and you'll find out why aunties keep tissues nearby.</div>
+    </div>
+  </section>
+
+  <hr class="rule-sec">
+
+  <section class="puzzles" aria-label="Word search">
+    <div>
+      <div class="kicker">Puzzle pack · 1 · Word search</div>
+      <h2>Find the ten hidden words</h2>
+      <p class="instr">Every word is in today's paper. Words can run across, down, diagonally, or backwards. Click the first letter, then the last letter.</p>
+      <div class="ws-wrap"><table class="ws" id="ws" aria-label="Word search grid"></table></div>
+      <div class="ws-status" id="ws-status" aria-live="polite"></div>
+      <ul class="wordlist" id="wordlist" aria-label="Words to find"></ul>
+    </div>
+    <div>
+      <div class="kicker">Puzzle pack · 2 · Logic puzzle</div>
+      <div class="logic">
+        <div class="box-label">The December party mystery</div>
+        <p>Aisha, Ben, Chloe and Dev each bring a different snack to a class party, and arrive one after another. The snacks: <b>ondeh-ondeh</b>, <b>curry puffs</b>, <b>pineapple tarts</b> and <b>kueh lapis</b>. Who brought what, and in what order did they arrive?</p>
+        <ol>
+          <li>Chloe arrived last.</li>
+          <li>The curry puffs arrived first.</li>
+          <li>Aisha arrived just before the person with the ondeh-ondeh.</li>
+          <li>Ben arrived before Aisha.</li>
+          <li>The pineapple tarts arrived after the ondeh-ondeh.</li>
+        </ol>
+        <table aria-label="Blank grid for working">
+          <tr><th></th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr>
+          <tr><th>Person</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><th>Snack</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+        <details><summary>Show the solution</summary><p class="small">Chloe is 4th (clue 1). Aisha can't be 1st (clue 4) or 4th, and if she were 3rd, the ondeh-ondeh would arrive 4th, leaving no room for the pineapple tarts after it (clue 5). So Aisha is 2nd, the ondeh-ondeh is 3rd and the pineapple tarts are 4th. Ben must be 1st (clue 4), so Dev is 3rd. Answer: <b>1 Ben, curry puffs · 2 Aisha, kueh lapis · 3 Dev, ondeh-ondeh · 4 Chloe, pineapple tarts.</b></p></details>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule-sec">
+
+  <section class="duo" aria-label="Riddles">
+    <div class="riddles">
+      <div class="kicker">Puzzle pack · 3 · Riddles</div>
+      <h2>Six riddles for the last month</h2>
+      <ol>
+        <li>Some months have 31 days and some have 30. How many have 28?
+          <details><summary>Show answer</summary>All twelve. Every month has at least 28 days.</details></li>
+        <li>"The day before yesterday I was 13. Next year I'll be 16." How is that possible?
+          <details><summary>Show answer</summary>My birthday is 31 December, and I'm saying this on 1 January. On 30 December I was 13; I turned 14 on 31 December; I'll turn 15 this December and 16 next December.</details></li>
+        <li>What goes up and up but never comes down?
+          <details><summary>Show answer</summary>Your age.</details></li>
+        <li>How can a frog jump higher than an HDB block?
+          <details><summary>Show answer</summary>HDB blocks can't jump.</details></li>
+        <li>字谜：一月七日。（打一字）
+          <details><summary>看答案</summary>脂。左边是"月"，右上是"匕"（像个"七"），右下是"日"。</details></li>
+        <li>歇后语：腊月里的萝卜——？
+          <details><summary>看答案</summary>冻（动）了心。腊月天寒，萝卜冻透了心；"冻"和"动"同音，意思是"动了心"，被打动了。</details></li>
+      </ol>
+    </div>
+    <div>
+      <div class="kicker">Puzzle pack · 4 · Joke parade</div>
+      <div class="joke">
+        <div class="box-label">For 10 December, Nobel Prize day</div>
+        <p>The person who invented the knock-knock joke deserves an award.</p>
+        <p class="punch">A no-bell prize.</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">For Dan'l Webster (see A4)</div>
+        <p>Why was the frog so cheerful all December?</p>
+        <p class="punch">Time's fun when you're having flies.</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">For the suspicious</div>
+        <p>I don't trust stairs.</p>
+        <p class="punch">They're always up to something.</p>
+      </div>
+      <div class="joke">
+        <div class="box-label">For the shoppers</div>
+        <p>I bought some Velcro shoes on sale.</p>
+        <p class="punch">What a rip-off.</p>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== STORY PAGE ==================== -->
+<article class="sheet" aria-label="Page A4 story">
+  <div class="folio"><span>The Little Lion Daily</span><span>Page A4 · Daily story</span><span>Tuesday, 1 December 2026</span></div>
+
+  <section class="tale">
+    <div class="kicker">Daily story · a comic classic · about 12 minutes</div>
+    <h2>The Notorious Jumping Frog of Calaveras County</h2>
+    <div class="byline">By Mark Twain · first published 1865 · text from <i>Sketches New and Old</i> (1875)</div>
+    <div class="tale-intro">
+      <p><b>Before you read.</b> In 1865, a struggling young newspaper writer called Samuel Clemens, pen name <b>Mark Twain</b>, published a short tall tale he had picked up in the gold-mining hills of California. Newspapers across America reprinted it, and almost overnight it made his name. He went on to write <i>The Adventures of Tom Sawyer</i> and <i>Huckleberry Finn</i>.</p>
+      <p>The story is a <b>story inside a story</b>. A polite, educated narrator goes looking for a man and gets trapped by Simon Wheeler, an old miner who talks and talks in thick country dialect ("feller" = fellow, "resk" = risk, "ketched" = caught). Read Wheeler's part aloud in a slow drawl; it's funnier. Watch for two things: who is really being tricked, and why Wheeler never once smiles.</p>
+    </div>
+    <figure class="fig tall" style="max-width:220px;float:right;margin:0 0 10px 18px">
+      <img src="../img/jumping-frog-1867.jpg" alt="Dark blue book cover with a gold-stamped frog in mid-leap and the title The Celebrated Jumping Frog by Mark Twain" width="288" height="420" loading="lazy">
+      <figcaption>The cover of Twain's first book (1867), named after this story.<span class="credit">Image: Mark Twain / Wikimedia Commons, Public domain</span></figcaption>
+    </figure>
+    <div class="cols">
+      <p class="dropcap">In compliance with the request of a friend of mine, who wrote me from the East, I called on good-natured, garrulous old Simon Wheeler, and inquired after my friend's friend, Leonidas W. Smiley, as requested to do, and I hereunto append the result. I have a lurking suspicion that Leonidas W. Smiley is a myth that my friend never knew such a personage; and that he only conjectured that if I asked old Wheeler about him, it would remind him of his infamous Jim Smiley, and he would go to work and bore me to death with some exasperating reminiscence of him as long and as tedious as it should be useless to me. If that was the design, it succeeded.</p>
+      <p>I found Simon Wheeler dozing comfortably by the bar-room stove of the dilapidated tavern in the decayed mining camp of Angel's, and I noticed that he was fat and bald-headed, and had an expression of winning gentleness and simplicity upon his tranquil countenance. He roused up, and gave me good day. I told him that a friend of mine had commissioned me to make some inquiries about a cherished companion of his boyhood named Leonidas W. Smiley—Rev. Leonidas W. Smiley, a young minister of the Gospel, who he had heard was at one time resident of Angel's Camp. I added that if Mr. Wheeler could tell me anything about this Rev. Leonidas W. Smiley, I would feel under many obligations to him.</p>
+      <p>Simon Wheeler backed me into a corner and blockaded me there with his chair, and then sat down and reeled off the monotonous narrative which follows this paragraph. He never smiled, he never frowned, he never changed his voice from the gentle flowing key to which he tuned his initial sentence, he never betrayed the slightest suspicion of enthusiasm; but all through the interminable narrative there ran a vein of impressive earnestness and sincerity, which showed me plainly that, so far from his imagining that there was anything ridiculous or funny about his story, he regarded it as a really important matter, and admired its two heroes as men of transcendent genius in 'finesse.' I let him go on in his own way, and never interrupted him once.</p>
+      <p>“Rev. Leonidas W. H'm, Reverend Le—well, there was a feller here, once by the name of Jim Smiley, in the winter of '49—or maybe it was the spring of '50—I don't recollect exactly, somehow, though what makes me think it was one or the other is because I remember the big flume warn't finished when he first come to the camp; but anyway, he was the curiousest man about always betting on anything that turned up you ever see, if he could get anybody to bet on the other side; and if he couldn't he'd change sides. Any way that suited the other man would suit <i>him</i>—any way just so's he got a bet, he was satisfied. But still he was lucky, uncommon lucky; he most always come out winner. He was always ready and laying for a chance; there couldn't be no solit'ry thing mentioned but that feller'd offer to bet on it, and take ary side you please, as I was just telling you. If there was a horse-race, you'd find him flush or you'd find him busted at the end of it; if there was a dog-fight, he'd bet on it; if there was a cat-fight, he'd bet on it; if there was a chicken-fight, he'd bet on it; why, if there was two birds setting on a fence, he would bet you which one would fly first; or if there was a camp-meeting, he would be there reg'lar to bet on Parson Walker, which he judged to be the best exhorter about here, and so he was too, and a good man. If he even see a straddle-bug start to go anywheres, he would bet you how long it would take him to get to—to wherever he was going to, and if you took him up, he would foller that straddle-bug to Mexico but what he would find out where he was bound for and how long he was on the road. Lots of the boys here has seen that Smiley, and can tell you about him. Why, it never made no difference to him—he'd bet on any thing—the dangdest feller. Parson Walker's wife laid very sick once, for a good while, and it seemed as if they warn't going to save her; but one morning he come in, and Smiley up and asked him how she was, and he said she was considerable better—thank the Lord for his inf'nite mercy—and coming on so smart that with the blessing of Prov'dence she'd get well yet; and Smiley, before he thought, says, 'Well, I'll resk two-and-a-half she don't anyway.'</p>
+      <p>“Thish-yer Smiley had a mare—the boys called her the fifteen-minute nag, but that was only in fun, you know, because of course she was faster than that—and he used to win money on that horse, for all she was so slow and always had the asthma, or the distemper, or the consumption, or something of that kind. They used to give her two or three hundred yards' start, and then pass her under way; but always at the fag end of the race she'd get excited and desperate like, and come cavorting and straddling up, and scattering her legs around limber, sometimes in the air, and sometimes out to one side among the fences, and kicking up m-o-r-e dust and raising m-o-r-e racket with her coughing and sneezing and blowing her nose—and always fetch up at the stand just about a neck ahead, as near as you could cipher it down.</p>
+      <p>“And he had a little small bull-pup, that to look at him you'd think he warn't worth a cent but to set around and look ornery and lay for a chance to steal something. But as soon as money was up on him he was a different dog; his under-jaw'd begin to stick out like the fo'castle of a steamboat, and his teeth would uncover and shine like the furnaces. And a dog might tackle him and bully-rag him, and bite him, and throw him over his shoulder two or three times, and Andrew Jackson—which was the name of the pup—Andrew Jackson would never let on but what he was satisfied, and hadn't expected nothing else—and the bets being doubled and doubled on the other side all the time, till the money was all up; and then all of a sudden he would grab that other dog jest by the j'int of his hind leg and freeze to it—not chaw, you understand, but only just grip and hang on till they throwed up the sponge, if it was a year. Smiley always come out winner on that pup, till he harnessed a dog once that didn't have no hind legs, because they'd been sawed off in a circular saw, and when the thing had gone along far enough, and the money was all up, and he come to make a snatch for his pet holt, he see in a minute how he'd been imposed on, and how the other dog had him in the door, so to speak, and he 'peared surprised, and then he looked sorter discouraged-like and didn't try no more to win the fight, and so he got shucked out bad. He give Smiley a look, as much as to say his heart was broke, and it was his fault, for putting up a dog that hadn't no hind legs for him to take holt of, which was his main dependence in a fight, and then he limped off a piece and laid down and died. It was a good pup, was that Andrew Jackson, and would have made a name for hisself if he'd lived, for the stuff was in him and he had genius—I know it, because he hadn't no opportunities to speak of, and it don't stand to reason that a dog could make such a fight as he could under them circumstances if he hadn't no talent. It always makes me feel sorry when I think of that last fight of his'n, and the way it turned out.</p>
+      <p>“Well, thish-yer Smiley had rat-tarriers, and chicken cocks, and tomcats and all them kind of things, till you couldn't rest, and you couldn't fetch nothing for him to bet on but he'd match you. He ketched a frog one day, and took him home, and said he cal'lated to educate him; and so he never done nothing for three months but set in his back yard and learn that frog to jump. And you bet you he did learn him, too. He'd give him a little punch behind, and the next minute you'd see that frog whirling in the air like a doughnut—see him turn one summerset, or maybe a couple, if he got a good start, and come down flat-footed and all right, like a cat. He got him up so in the matter of ketching flies, and kep' him in practice so constant, that he'd nail a fly every time as fur as he could see him. Smiley said all a frog wanted was education, and he could do 'most anything—and I believe him. Why, I've seen him set Dan'l Webster down here on this floor—Dan'l Webster was the name of the frog—and sing out, 'Flies, Dan'l, flies!' and quicker'n you could wink he'd spring straight up and snake a fly off'n the counter there, and flop down on the floor ag'in as solid as a gob of mud, and fall to scratching the side of his head with his hind foot as indifferent as if he hadn't no idea he'd been doin' any more'n any frog might do. You never see a frog so modest and straightfor'ard as he was, for all he was so gifted. And when it come to fair and square jumping on a dead level, he could get over more ground at one straddle than any animal of his breed you ever see. Jumping on a dead level was his strong suit, you understand; and when it come to that, Smiley would ante up money on him as long as he had a red. Smiley was monstrous proud of his frog, and well he might be, for fellers that had traveled and been everywheres all said he laid over any frog that ever they see.</p>
+      <p>“Well, Smiley kep' the beast in a little lattice box, and he used to fetch him down-town sometimes and lay for a bet. One day a feller—a stranger in the camp, he was—come acrost him with his box, and says:</p>
+      <p>“'What might it be that you've got in the box?'</p>
+      <p>“And Smiley says, sorter indifferent-like, 'It might be a parrot, or it might be a canary, maybe, but it ain't—it's only just a frog.'</p>
+      <p>“And the feller took it, and looked at it careful, and turned it round this way and that, and says, 'H'm—so 'tis. Well, what's he good for?'</p>
+      <p>“'Well,' Smiley says, easy and careless, 'he's good enough for one thing, I should judge—he can outjump any frog in Calaveras County.'</p>
+      <p>“The feller took the box again, and took another long, particular look, and give it back to Smiley, and says, very deliberate, 'Well,' he says, 'I don't see no p'ints about that frog that's any better'n any other frog.'</p>
+      <p>“'Maybe you don't,' Smiley says. 'Maybe you understand frogs and maybe you don't understand 'em; maybe you've had experience, and maybe you ain't only a amature, as it were. Anyways, I've got my opinion, and I'll resk forty dollars that he can outjump any frog in Calaveras County.'</p>
+      <p>“And the feller studied a minute, and then says, kinder sad-like, 'Well, I'm only a stranger here, and I ain't got no frog; but if I had a frog, I'd bet you.'</p>
+      <p>“And then Smiley says, 'That's all right—that's all right if you'll hold my box a minute, I'll go and get you a frog.' And so the feller took the box, and put up his forty dollars along with Smiley's, and set down to wait.</p>
+      <p>“So he set there a good while thinking and thinking to himself and then he got the frog out and prized his mouth open and took a teaspoon and filled him full of quail-shot—filled him pretty near up to his chin—and set him on the floor. Smiley he went to the swamp and slopped around in the mud for a long time, and finally he ketched a frog, and fetched him in, and give him to this feller and says:</p>
+      <p>“'Now, if you're ready, set him alongside of Dan'l, with his fore paws just even with Dan'l's, and I'll give the word.' Then he says, 'One-two-three—git' and him and the feller touches up the frogs from behind, and the new frog hopped off lively but Dan'l give a heave, and hysted up his shoulders—so-like a Frenchman, but it warn't no use—he couldn't budge; he was planted as solid as a church, and he couldn't no more stir than if he was anchored out. Smiley was a good deal surprised, and he was disgusted too, but he didn't have no idea what the matter was of course.</p>
+      <p>“The feller took the money and started away; and when he was going out at the door, he sorter jerked his thumb over his shoulder—so—at Dan'l, and says again, very deliberate, 'Well,' he says, 'I don't see no p'ints about that frog that's any better'n any other frog.'</p>
+      <p>“Smiley he stood scratching his head and looking down at Dan'l a long time, and at last he says, 'I do wonder what in the nation that frog throw'd off for—I wonder if there ain't something the matter with him—he 'pears to look mighty baggy, somehow.' And he ketched Dan'l by the nap of the neck, and hefted him, and says, 'Why blame my cats if he don't weigh five pound!' and turned him upside down and he belched out a double handful of shot. And then he see how it was, and he was the maddest man—he set the frog down and took out after that feller, but he never ketched him. And—”</p>
+      <p><i>[Here Simon Wheeler heard his name called from the front yard, and got up to see what was wanted.]</i> And turning to me as he moved away, he said: “Just set where you are, stranger, and rest easy—I ain't going to be gone a second.”</p>
+      <p>But, by your leave, I did not think that a continuation of the history of the enterprising vagabond Jim Smiley would be likely to afford me much information concerning the Rev. Leonidas W. Smiley, and so I started away.</p>
+      <p>At the door I met the sociable Wheeler returning, and he buttonholed me and recommenced:</p>
+      <p>“Well, thish-yer Smiley had a yaller one-eyed cow that didn't have no tail, only just a short stump like a bannanner, and—”</p>
+      <p>However, lacking both time and inclination, I did not wait to hear about the afflicted cow, but took my leave.</p>
+      <p class="end">— THE END —</p>
+    </div>
+    <div class="tale-extras">
+      <div>
+        <div class="box-label">Glossary</div>
+        <dl>
+          <dt>garrulous</dt><dd>talking far too much, usually about unimportant things</dd>
+          <dt>reminiscence</dt><dd>a story someone remembers from the past</dd>
+          <dt>flume</dt><dd>a man-made channel that carries water, used by gold miners</dd>
+          <dt>exhorter</dt><dd>a preacher who urges people to behave better</dd>
+          <dt>ante up</dt><dd>to put your money into a bet</dd>
+          <dt>quail-shot</dt><dd>tiny lead balls loaded into a gun for shooting small birds; very heavy for their size</dd>
+          <dt>finesse</dt><dd>clever, delicate skill</dd>
+          <dt>vagabond</dt><dd>a wanderer with no fixed home or job</dd>
+        </dl>
+      </div>
+      <div>
+        <div class="box-label">Talk about it</div>
+        <ol>
+          <li>The narrator suspects his friend sent him to Wheeler on purpose. If so, who got the last laugh: the stranger, Smiley, Wheeler, or the friend in the East?</li>
+          <li>The stranger says the same line twice: "I don't see no p'ints about that frog that's any better'n any other frog." Why is it funnier the second time?</li>
+          <li>Smiley bets on <i>anything</i>, even whether a sick woman will recover. Is he a lovable character or a worrying one? What does the story seem to think?</li>
+        </ol>
+        <p class="small" style="margin-top:10px"><b>Weird but true:</b> Calaveras County in California still holds a frog-jumping contest every year, inspired by this story, and has done since 1928.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" aria-label="This week's line-up">
+    <p class="week-note">Until 31 December: a short story in every edition.</p>
+    <div><b>Mon</b>Comic &amp; Juni, Ep. 2</div>
+    <div class="today"><b>Tue · today</b>Celebration, recipe &amp; puzzle pack</div>
+    <div><b>Wed</b>Science quiz &amp; riddles</div>
+    <div><b>Thu</b>Comic &amp; fun facts</div>
+    <div><b>Fri</b>Crossword &amp; logic puzzles</div>
+    <div><b>Sat</b>Weekend classic</div>
+    <div><b>Sun</b>Weekend classic &amp; surprise</div>
+  </section>
+
+  <nav class="archive" aria-label="Past editions">
+    <div class="box-label">往期 · Past editions</div>
+    <ul>
+<!--ARCHIVE-->
+      <li><a href="2026-12-01.html" aria-current="page">Tue 01 Dec 2026</a></li>
+      <li><a href="2026-11-30.html">Mon 30 Nov 2026</a></li>
+      <li><a href="2026-11-29.html">Sun 29 Nov 2026</a></li>
+      <li><a href="2026-11-28.html">Sat 28 Nov 2026</a></li>
+      <li><a href="2026-11-27.html">Fri 27 Nov 2026</a></li>
+      <li><a href="2026-11-26.html">Thu 26 Nov 2026</a></li>
+      <li><a href="2026-11-25.html">Wed 25 Nov 2026</a></li>
+      <li><a href="2026-11-24.html">Tue 24 Nov 2026</a></li>
+<!--/ARCHIVE-->
+    </ul>
+  </nav>
+
+  <div class="colophon">The Little Lion Daily · Printed with pixels in Singapore · News stories belong to CNA and Lianhe Zaobao</div>
+</article>
+
+<script>
+(function(){
+  /* Word search */
+  var WORDS=["DECEMBER","CALENDAR","CAESAR","LEAPYEAR","GREGORY","FROG","ONDEH","PANDAN","COCONUT","SOLSTICE"];
+  var N=12, grid=[], placed=[];
+  // Seeded random so the puzzle is the same for everyone today
+  var seed=20261201;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  var DIRS=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  for(var r=0;r<N;r++){grid.push(new Array(N).fill(""));}
+  WORDS.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(w){
+    for(var tries=0;tries<500;tries++){
+      var d=DIRS[Math.floor(rnd()*DIRS.length)];
+      var r0=Math.floor(rnd()*N), c0=Math.floor(rnd()*N);
+      var rEnd=r0+d[0]*(w.length-1), cEnd=c0+d[1]*(w.length-1);
+      if(rEnd<0||rEnd>=N||cEnd<0||cEnd>=N) continue;
+      var ok=true;
+      for(var i=0;i<w.length;i++){var ch=grid[r0+d[0]*i][c0+d[1]*i];if(ch&&ch!==w[i]){ok=false;break;}}
+      if(!ok) continue;
+      for(i=0;i<w.length;i++) grid[r0+d[0]*i][c0+d[1]*i]=w[i];
+      placed.push(w); return;
+    }
+  });
+  var A="ABCDEFGHIJKLMNOPRSTUVWY";
+  for(r=0;r<N;r++)for(var c=0;c<N;c++) if(!grid[r][c]) grid[r][c]=A[Math.floor(rnd()*A.length)];
+
+  var table=document.getElementById("ws"), list=document.getElementById("wordlist"), status=document.getElementById("ws-status");
+  var cells=[];
+  for(r=0;r<N;r++){
+    var tr=document.createElement("tr"), row=[];
+    for(c=0;c<N;c++){
+      var td=document.createElement("td");
+      td.textContent=grid[r][c]; td.tabIndex=0; td.dataset.r=r; td.dataset.c=c;
+      tr.appendChild(td); row.push(td);
+    }
+    table.appendChild(tr); cells.push(row);
+  }
+  placed.sort().forEach(function(w){var li=document.createElement("li");li.textContent=w;li.id="w-"+w;list.appendChild(li);});
+
+  var start=null, found=0;
+  function pick(td){
+    var r=+td.dataset.r, c=+td.dataset.c;
+    if(!start){start=[r,c];td.classList.add("sel");status.textContent="Now click the last letter.";return;}
+    var r0=start[0], c0=start[1];
+    cells[r0][c0].classList.remove("sel"); start=null;
+    var dr=Math.sign(r-r0), dc=Math.sign(c-c0), len=Math.max(Math.abs(r-r0),Math.abs(c-c0))+1;
+    if(!(r-r0===0||c-c0===0||Math.abs(r-r0)===Math.abs(c-c0))||len<2){status.textContent="Pick letters in a straight line.";return;}
+    var s="", path=[];
+    for(var i=0;i<len;i++){var rr=r0+dr*i, cc=c0+dc*i;s+=grid[rr][cc];path.push(cells[rr][cc]);}
+    var rev=s.split("").reverse().join(""), w=placed.indexOf(s)>-1?s:(placed.indexOf(rev)>-1?rev:null);
+    var li=w&&document.getElementById("w-"+w);
+    if(li&&!li.classList.contains("done")){
+      li.classList.add("done"); path.forEach(function(t){t.classList.add("hit");}); found++;
+      status.textContent=found===placed.length?"All "+found+" found. Happy December!":"Found "+w+"! "+(placed.length-found)+" to go.";
+    } else status.textContent="Not a word on the list. Try again.";
+  }
+  table.addEventListener("click",function(e){var td=e.target.closest("td");if(td)pick(td);});
+  table.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.tagName==="TD"){e.preventDefault();pick(e.target);}});
+
+  /* December Dozen checklist and goal card, saved on this device */
+  var KEY="lld-2026-12", store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){store={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  var boxes=document.querySelectorAll("#dozen input"), score=document.getElementById("dozen-score");
+  function tally(){var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+    score.textContent=n===12?"All 12 done. You owned December!":(n?n+" of 12 done. Keep going!":"");}
+  boxes.forEach(function(b,i){b.checked=!!(store.dozen&&store.dozen[i]);
+    b.addEventListener("change",function(){store.dozen=store.dozen||[];store.dozen[i]=b.checked;save();tally();});});
+  tally();
+  document.querySelectorAll("[data-goal]").forEach(function(inp){var k=inp.dataset.goal;
+    if(store.goal&&store.goal[k]) inp.value=store.goal[k];
+    inp.addEventListener("input",function(){store.goal=store.goal||{};store.goal[k]=inp.value;save();});});
+})();
+</script>
+</body>
+</html>
